@@ -1,0 +1,312 @@
+{
+  "@@locale": "en",
+  "appTitle": "Color Sprout",
+  "@appTitle": {
+    "description": "App name."
+  },
+  "back": "Back",
+  "cancel": "Cancel",
+  "yes": "Yes",
+  "no": "No",
+  "play": "Play",
+  "@play": {
+    "description": "Big Play button on the title screen."
+  },
+  "keepColoring": "Keep Coloring",
+  "keepColoringPicture": "Keep Coloring {title}",
+  "@keepColoringPicture": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "myArtwork": "My Artwork",
+  "grownUps": "Grown-ups",
+  "grownUpsSettings": "Grown-ups settings",
+  "splashSemantics": "Color Sprout is starting. Tap to skip.",
+  "pickAPicture": "Pick a Picture",
+  "continueColoring": "Continue Coloring",
+  "continuePicture": "Continue {title}",
+  "@continuePicture": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "pictureCount": "{count, plural, =1{1 picture} other{{count} pictures}}",
+  "@pictureCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoryCardSemantics": "{title}, {pictures}",
+  "@categoryCardSemantics": {
+    "description": "Screen-reader label for a category card, e.g. \"Vehicles, 30 pictures\".",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "pictures": {
+        "type": "String"
+      }
+    }
+  },
+  "pictureStarted": "{title}, started",
+  "@pictureStarted": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "sayPickColor": "Pick a color, then put it on the picture!",
+  "@sayPickColor": {
+    "description": "Spoken to the child when a picture opens."
+  },
+  "startAgainQuestion": "Start this picture again?",
+  "startAgain": "Start again",
+  "keepIt": "Keep it",
+  "savedSay": "Your picture is saved!",
+  "tryAgain": "Try again",
+  "pictureCouldNotOpen": "Sorry, this picture couldn't open.",
+  "undo": "Undo",
+  "redo": "Redo",
+  "startPictureAgain": "Start picture again",
+  "soundOn": "Sound on",
+  "soundOff": "Sound off",
+  "save": "Save",
+  "dragColorHint": "Drag a color onto a part or the background!",
+  "savingPicture": "Saving your picture…",
+  "coloringPictureSemantics": "Coloring picture: {title}",
+  "@coloringPictureSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "modeFill": "Fill",
+  "modeDraw": "Draw",
+  "modeStickers": "Stickers",
+  "modeSemantics": "{mode} mode",
+  "@modeSemantics": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "clear": "Clear",
+  "clearDrawing": "Clear drawing",
+  "brushSemantics": "{size} brush",
+  "@brushSemantics": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "stickerSemantics": "{name} sticker",
+  "@stickerSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moreColors": "More colors",
+  "sharingNotAvailable": "Sharing is not available on this device.",
+  "picture": "Picture",
+  "yourPictureSemantics": "Your {title} picture",
+  "@yourPictureSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "colorAnotherPicture": "Color Another Picture",
+  "backToGallery": "Back to Gallery",
+  "savePicture": "Save Picture",
+  "share": "Share",
+  "savedToPhotos": "Saved to your photos!",
+  "savedInMyArtwork": "Saved in My Artwork!",
+  "keptSafeInMyArtwork": "Kept safe in My Artwork",
+  "saveFailed": "Oops! That didn't save.",
+  "savedInAppDetail": "You can share it from here any time.",
+  "permissionDeniedDetail": "Photo access is off, so the picture was not added to the gallery. A grown-up can allow it in Settings, or use Share.",
+  "saveFailedDetail": "Your picture is still here. Please try again.",
+  "yourPicturesLiveHere": "Your pictures will live here!",
+  "startColoring": "Start Coloring",
+  "throwAwayQuestion": "Throw away this picture?",
+  "throwAway": "Throw away",
+  "lookAtPicture": "Look at {title}",
+  "@lookAtPicture": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "continueColoringTooltip": "Continue coloring",
+  "preview": "Preview",
+  "delete": "Delete",
+  "forGrownUps": "For grown-ups",
+  "parentGateQuestion": "To continue, tap the answer to {a} + {b}.",
+  "@parentGateQuestion": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
+  "dragColorOntoPicture": "Drag a color onto the picture",
+  "settingsTitle": "For Grown-ups",
+  "sectionLanguage": "Language",
+  "languageNote": "Changes every word in the app and the spoken prompts.",
+  "sectionAppearance": "Appearance",
+  "themeSystem": "Auto",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystemNote": "Follows the light or dark setting on this device.",
+  "themeLightNote": "Bright and sunny, best for daytime.",
+  "themeDarkNote": "Softer colours that are easier on the eyes at night.",
+  "sectionSoundAndFeel": "Sound & feel",
+  "music": "Music",
+  "musicNote": "A calm background tune",
+  "soundEffects": "Sound effects",
+  "soundEffectsNote": "Soft clicks and chimes",
+  "spokenPrompts": "Spoken prompts",
+  "spokenPromptsNote": "Says colour names and short tips",
+  "vibration": "Vibration",
+  "vibrationNote": "A gentle buzz on taps",
+  "reduceMotion": "Reduce motion",
+  "reduceMotionNote": "Fewer animations and sparkles",
+  "sectionHelp": "Help for your child",
+  "howToPlay": "How to play",
+  "howToPlayNote": "A quick picture guide to share with your child",
+  "demonstration": "Demonstration",
+  "demonstrationNote": "Shows how to drag a colour on first use",
+  "showDemoAgain": "Show the demonstration again",
+  "demoWillPlay": "It will play next time a picture opens.",
+  "automaticHints": "Automatic hints",
+  "automaticHintsNote": "Gently highlights a part to color after a pause",
+  "sectionAgeMode": "Age mode",
+  "ageLittleArtist": "Little Artist",
+  "ageLittleArtistAges": "Ages 2–3",
+  "ageCreativeExplorer": "Creative Explorer",
+  "ageCreativeExplorerAges": "Ages 4–5",
+  "ageLittleNote": "Bigger colour buttons, three simple drawing tools, no stickers.",
+  "ageExplorerNote": "All four drawing tools, brush sizes, extra colours and stickers.",
+  "sectionCreativeTools": "Creative tools",
+  "drawingTools": "Drawing tools",
+  "drawingToolsNote": "Pencil, crayon, marker, watercolor and eraser",
+  "stickers": "Stickers",
+  "stickersNote": "Optional sticker tray (Creative Explorer)",
+  "defaultBrushSize": "Default brush size",
+  "sectionStorage": "Artwork storage",
+  "picturesSavedOnDevice": "{count, plural, =0{No pictures saved on this device} =1{1 picture saved on this device} other{{count} pictures saved on this device}}",
+  "@picturesSavedOnDevice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "storageNote": "Editable pictures are stored privately inside the app. Saved PNGs go to the photo gallery when allowed, and a copy is kept in the app for sharing.",
+  "deleteAllArtwork": "Delete all artwork",
+  "deleteAllNote": "Pictures already saved to the photo gallery are not affected.",
+  "deleteAllQuestion": "Delete all artwork?",
+  "deleteAllWarning": "This removes every editable picture from this device. It cannot be undone.",
+  "deleteAll": "Delete all",
+  "sectionPrivacy": "Privacy",
+  "privacyNote": "Color Sprout works fully offline. It has no accounts, no ads, no in-app purchases, no analytics and no tracking, and it never asks for a name, photos, contacts or the microphone. Photo access is requested only to add a picture to the gallery when Save Picture is tapped, and declining it keeps everything working.",
+  "howToPlayTitle": "How to Play",
+  "howStep1Title": "Pick a picture",
+  "howStep1Body": "Tap Play, choose a group you like, then tap a picture to open it.",
+  "howStep2Title": "Choose a colour",
+  "howStep2Body": "Tap any colour at the bottom of the screen. A tick shows which one you picked.",
+  "howStep3Title": "Fill it in",
+  "howStep3Body": "Tap a part of the picture, or drag the colour onto it, to fill it with colour.",
+  "howStep4Title": "Draw and add stickers",
+  "howStep4Body": "Switch to Draw to use crayons, pencils and more. Stickers add stars, hearts and rainbows.",
+  "howStep5Title": "Oops? No problem!",
+  "howStep5Body": "Tap Undo to take back the last change, or Start again for a fresh page.",
+  "howStep6Title": "Save and share",
+  "howStep6Body": "Tap Save to keep your picture in My Artwork. A grown-up can share it with family.",
+  "next": "Next",
+  "previous": "Back",
+  "letsPlay": "Let's play!",
+  "stepOf": "Step {current} of {total}",
+  "@stepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pictureName": "{id, select, flower{Flower} flower_pot{Flower Pot} tree{Tree} mushroom{Mushroom} leaf{Leaf} tulip{Tulip} sunflower{Sunflower} cactus{Cactus} rose{Rose} daisy{Daisy} cat{Cat} dog{Dog} cow{Cow} pig{Pig} chicken{Chicken} horse{Horse} sheep{Sheep} rabbit{Rabbit} goat{Goat} mouse{Mouse} elephant{Elephant} turtle{Turtle} lion{Lion} monkey{Monkey} giraffe{Giraffe} zebra{Zebra} panda{Panda} fox{Fox} hippo{Hippo} koala{Koala} bird{Bird} duck{Duck} owl{Owl} butterfly{Butterfly} bee{Bee} ladybug{Ladybug} snail{Snail} parrot{Parrot} penguin{Penguin} dragonfly{Dragonfly} fish{Fish} octopus{Octopus} whale{Whale} crab{Crab} seahorse{Seahorse} starfish{Starfish} dolphin{Dolphin} jellyfish{Jellyfish} shark{Shark} clam{Clam} car{Car} bus{Bus} train{Train} airplane{Airplane} boat{Boat} bicycle{Bicycle} truck{Truck} helicopter{Helicopter} motorcycle{Motorcycle} submarine{Submarine} house{House} school{School} castle{Castle} shop{Shop} windmill{Windmill} barn{Barn} lighthouse{Lighthouse} igloo{Igloo} tent{Tent} bridge{Bridge} apple{Apple} banana{Banana} strawberry{Strawberry} carrot{Carrot} corn{Corn} grapes{Grapes} watermelon{Watermelon} pear{Pear} tomato{Tomato} broccoli{Broccoli} sun{Sun} cloud{Cloud} rainbow{Rainbow} moon{Moon} snowman{Snowman} star_sky{Star} lightning{Lightning} umbrella{Umbrella} hot_air_balloon{Balloon} raincloud{Rain Cloud} teddy_bear{Teddy Bear} ball{Ball} kite{Kite} toy_robot{Toy Robot} toy_rocket{Toy Rocket} drum{Drum} blocks{Blocks} doll{Doll} yo_yo{Yo-yo} puzzle{Puzzle} dandelion{Dandelion} lotus{Lotus} poppy{Poppy} bluebell{Bluebell} cherry_blossom{Cherry Blossom} bouquet{Bouquet} watering_can{Watering Can} wheelbarrow{Wheelbarrow} birdhouse{Birdhouse} garden_gnome{Garden Gnome} pine_tree{Pine Tree} palm_tree{Palm Tree} acorn{Acorn} clover{Clover} seedling{Seedling} shovel{Shovel} garden_bench{Garden Bench} beehive{Beehive} lily_pad{Lily Pad} lavender{Lavender} hamster{Hamster} guinea_pig{Guinea Pig} fish_bowl{Fish Bowl} donkey{Donkey} llama{Llama} rooster{Rooster} chick{Chick} turkey{Turkey} goose{Goose} lamb{Lamb} piglet{Piglet} puppy{Puppy} kitten{Kitten} pony{Pony} calf{Calf} tractor{Tractor} scarecrow{Scarecrow} dog_house{Dog House} hay_bale{Hay Bale} hen_house{Hen House} tiger{Tiger} bear{Bear} rhino{Rhino} kangaroo{Kangaroo} crocodile{Crocodile} camel{Camel} deer{Deer} wolf{Wolf} raccoon{Raccoon} squirrel{Squirrel} hedgehog{Hedgehog} sloth{Sloth} gorilla{Gorilla} cheetah{Cheetah} polar_bear{Polar Bear} frog{Frog} snake{Snake} moose{Moose} beaver{Beaver} skunk{Skunk} flamingo{Flamingo} peacock{Peacock} swan{Swan} eagle{Eagle} toucan{Toucan} hummingbird{Hummingbird} woodpecker{Woodpecker} pigeon{Pigeon} ostrich{Ostrich} stork{Stork} puffin{Puffin} crow{Crow} ant{Ant} caterpillar{Caterpillar} grasshopper{Grasshopper} spider{Spider} firefly{Firefly} beetle{Beetle} moth{Moth} worm{Worm} sea_turtle{Sea Turtle} squid{Squid} lobster{Lobster} shrimp{Shrimp} stingray{Stingray} pufferfish{Pufferfish} clownfish{Clownfish} angelfish{Angelfish} swordfish{Swordfish} seal{Seal} walrus{Walrus} narwhal{Narwhal} eel{Eel} coral{Coral} sea_urchin{Sea Urchin} conch{Seashell} anchor{Anchor} treasure_chest{Treasure Chest} sea_otter{Sea Otter} seaweed{Seaweed} fire_truck{Fire Truck} police_car{Police Car} ambulance{Ambulance} taxi{Taxi} digger{Digger} cement_mixer{Cement Mixer} race_car{Race Car} van{Van} jeep{Jeep} garbage_truck{Garbage Truck} ice_cream_truck{Ice Cream Truck} tow_truck{Tow Truck} sailboat{Sailboat} ship{Ship} canoe{Canoe} scooter{Scooter} skateboard{Skateboard} tram{Tram} cable_car{Cable Car} blimp{Blimp} hospital{Hospital} fire_station{Fire Station} skyscraper{Skyscraper} apartment{Apartment} cottage{Cottage} treehouse{Treehouse} pyramid{Pyramid} library{Library} bakery{Bakery} cafe{Cafe} wishing_well{Wishing Well} fountain{Fountain} gazebo{Gazebo} log_cabin{Log Cabin} clock_tower{Clock Tower} hut{Hut} playground_slide{Slide} swing_set{Swing Set} carousel{Carousel} ferris_wheel{Ferris Wheel} orange{Orange} lemon{Lemon} cherry{Cherries} pineapple{Pineapple} peach{Peach} plum{Plum} kiwi{Kiwi} mango{Mango} coconut{Coconut} avocado{Avocado} blueberries{Blueberries} pumpkin{Pumpkin} eggplant{Eggplant} potato{Potato} onion{Onion} peas{Peas} bell_pepper{Bell Pepper} cucumber{Cucumber} radish{Radish} lettuce{Lettuce} snowflake{Snowflake} tornado{Tornado} windsock{Windsock} planet{Planet} comet{Comet} earth{Earth} raindrop{Raindrop} rain_boots{Rain Boots} raincoat{Raincoat} thermometer{Thermometer} mountain{Mountain} volcano{Volcano} sunset{Sunset} parachute{Parachute} weather_vane{Weather Vane} sun_cloud{Sun and Cloud} snow_cloud{Snow Cloud} sunglasses{Sunglasses} mittens{Mittens} satellite{Satellite} spinning_top{Spinning Top} rubber_duck{Rubber Duck} toy_train{Toy Train} rocking_horse{Rocking Horse} xylophone{Xylophone} balloons{Balloons} jack_in_the_box{Jack in the Box} sandcastle{Sandcastle} magic_wand{Magic Wand} unicorn{Unicorn} dragon{Dragon} dinosaur{Dinosaur} wizard_hat{Wizard Hat} crown{Crown} pirate_ship{Pirate Ship} ufo{UFO} alien{Alien} astronaut{Astronaut} toy_piano{Toy Piano} paper_plane{Paper Plane} other{id}}",
+  "@pictureName": {
+    "description": "The name of a colouring picture, by its id.",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryName": "{id, select, flowers_garden{Flowers & Garden} pets_farm{Pets & Farm} wild_animals{Wild Animals} birds_insects{Birds & Insects} underwater_world{Underwater World} vehicles{Vehicles} buildings_places{Buildings & Places} fruits_vegetables{Fruits & Vegetables} sky_weather{Sky & Weather} toys_imagination{Toys & Imagination} other{id}}",
+  "@categoryName": {
+    "description": "The name of a picture group, by its id.",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "colorName": "{id, select, red{Red} orange{Orange} yellow{Yellow} green{Green} light_green{Light green} blue{Blue} sky_blue{Sky blue} purple{Purple} pink{Pink} brown{Brown} black{Black} white{White} grey{Grey} peach{Peach} teal{Teal} dark_blue{Dark blue} lavender{Lavender} mint{Mint} lemon{Lemon} coral{Coral} magenta{Magenta} gold{Gold} olive{Olive} maroon{Maroon} cream{Cream} baby_blue{Baby blue} rose{Rose} sand{Sand} forest{Forest} indigo{Indigo} lilac{Lilac} charcoal{Charcoal} other{id}}",
+  "@colorName": {
+    "description": "A paint colour name; also spoken aloud.",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "toolName": "{tool, select, pencil{Pencil} crayon{Crayon} marker{Marker} watercolor{Watercolor} eraser{Eraser} other{tool}}",
+  "@toolName": {
+    "description": "A drawing tool name.",
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "brushSizeName": "{size, select, small{Small} medium{Medium} large{Large} other{size}}",
+  "@brushSizeName": {
+    "description": "A brush size.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "stickerName": "{kind, select, star{Star} heart{Heart} flower{Flower} smiley{Smiley} rainbow{Rainbow} other{kind}}",
+  "@stickerName": {
+    "description": "A sticker name (used in \"{name} sticker\").",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  }
+}
