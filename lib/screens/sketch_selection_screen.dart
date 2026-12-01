@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../data/coloring_catalog.dart';
+import '../l10n/l10n.dart';
 import '../models/coloring_template.dart';
 import '../services/app_scope.dart';
-import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 import '../widgets/gallery_cards.dart';
 import '../widgets/screen_header.dart';
 import 'routes.dart';
@@ -37,11 +38,15 @@ class _SketchSelectionScreenState extends State<SketchSelectionScreen> {
     final width = MediaQuery.sizeOf(context).width;
     final columns = width > 900 ? 5 : (width > 600 ? 3 : 2);
     return Scaffold(
-      backgroundColor: Color.lerp(category.color, AppColors.cream, 0.4),
+      backgroundColor: Color.lerp(
+        category.color,
+        context.palette.background,
+        context.palette.isDark ? 0.82 : 0.4,
+      ),
       body: SafeArea(
         child: Column(
           children: [
-            ScreenHeader(title: category.title),
+            ScreenHeader(title: context.l10n.categoryTitle(category)),
             Expanded(
               child: FutureBuilder<List<ColoringTemplate>>(
                 future: _templates,

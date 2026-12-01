@@ -7,16 +7,14 @@ import '../models/drawing_tool.dart';
 
 enum AgeMode {
   /// Ages 2–3: bigger targets, fewer tools, one action at a time.
-  littleArtist('Little Artist', 'Ages 2–3'),
+  littleArtist,
 
   /// Ages 4–5: all four drawing tools, sizes and stickers.
-  creativeExplorer('Creative Explorer', 'Ages 4–5');
-
-  const AgeMode(this.label, this.ages);
-
-  final String label;
-  final String ages;
+  creativeExplorer,
 }
+
+/// Light / dark appearance. [system] follows the device setting.
+enum ThemePreference { system, light, dark }
 
 /// Parent-controlled preferences. Defaults are chosen so the app is ready to
 /// use with no setup at all.
@@ -25,8 +23,14 @@ class AppSettings extends ChangeNotifier {
 
   final File? _file;
 
+  /// UI and spoken-prompt language (see AppLanguage). English by default.
+  String languageCode = 'en';
+  ThemePreference theme = ThemePreference.system;
+  bool music = true;
   bool soundEffects = true;
   bool voicePrompts = false;
+
+  /// Vibration on taps.
   bool haptics = true;
   bool reducedMotion = false;
   bool demonstrations = true;
@@ -50,6 +54,9 @@ class AppSettings extends ChangeNotifier {
   }
 
   void _apply(Map<String, dynamic> j) {
+    languageCode = j['languageCode'] as String? ?? languageCode;
+    theme = ThemePreference.values.firstWhere((t) => t.name == j['theme'], orElse: () => theme);
+    music = j['music'] as bool? ?? music;
     soundEffects = j['soundEffects'] as bool? ?? soundEffects;
     voicePrompts = j['voicePrompts'] as bool? ?? voicePrompts;
     haptics = j['haptics'] as bool? ?? haptics;
@@ -64,6 +71,9 @@ class AppSettings extends ChangeNotifier {
   }
 
   Map<String, Object?> toJson() => {
+    'languageCode': languageCode,
+    'theme': theme.name,
+    'music': music,
     'soundEffects': soundEffects,
     'voicePrompts': voicePrompts,
     'haptics': haptics,

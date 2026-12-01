@@ -21,10 +21,7 @@ class PlayfulBackdrop extends StatefulWidget {
 }
 
 class _PlayfulBackdropState extends State<PlayfulBackdrop> with SingleTickerProviderStateMixin {
-  late final AnimationController _t = AnimationController(
-    vsync: this,
-    duration: const Duration(seconds: 30),
-  );
+  late final AnimationController _t = AnimationController(vsync: this, duration: const Duration(seconds: 30));
 
   @override
   void initState() {
@@ -149,7 +146,10 @@ class _BackdropPainter extends CustomPainter {
   void _cloud(Canvas canvas, Offset c, double r) {
     final paint = Paint()..color = Colors.white.withValues(alpha: 0.92);
     canvas.drawRRect(
-      RRect.fromRectAndRadius(Rect.fromCenter(center: c, width: r * 3.4, height: r * 1.1), Radius.circular(r)),
+      RRect.fromRectAndRadius(
+        Rect.fromCenter(center: c, width: r * 3.4, height: r * 1.1),
+        Radius.circular(r),
+      ),
       paint,
     );
     canvas.drawCircle(c + Offset(-r * 0.6, -r * 0.35), r * 0.7, paint);
@@ -196,7 +196,10 @@ class _BackdropPainter extends CustomPainter {
       final x = w * fx;
       // Height of the front hill's curve at x (approximate quadratic).
       final s = fx;
-      final y = (1 - s) * (1 - s) * (h - hill * 0.35) + 2 * (1 - s) * s * (h - hill * 0.85) + s * s * (h - hill * 0.3);
+      final y =
+          (1 - s) * (1 - s) * (h - hill * 0.35) +
+          2 * (1 - s) * s * (h - hill * 0.85) +
+          s * s * (h - hill * 0.3);
       final p = Offset(x, y + 6);
       final petal = Paint()..color = color;
       for (var i = 0; i < 5; i++) {

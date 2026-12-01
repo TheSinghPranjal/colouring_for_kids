@@ -30,5 +30,8 @@ class AppColors {
   static const inkSoft = Color(0xFF6E6787);
   static const studioBackground = Color(0xFFF4F1EA);
   static const card = Color(0xFFFFFFFF);
+
+  /// Drawing paper and picture thumbnails stay white in dark mode too.
+  static const paper = Color(0xFFFFFFFF);
   static const shadow = Color(0x1F2B2440);
 }

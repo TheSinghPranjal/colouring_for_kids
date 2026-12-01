@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
 import '../services/app_scope.dart';
 import '../services/sound_service.dart';
 import '../widgets/studio_background.dart';
@@ -48,7 +49,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     _greeted = true;
     _services.sound
       ..play(Sfx.pop)
-      ..say('Color Sprout!');
+      ..say('${context.l10n.appTitle}!');
   }
 
   void _finish() {
@@ -67,7 +68,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   Widget build(BuildContext context) {
     return Scaffold(
       body: Semantics(
-        label: 'Color Sprout is starting. Tap to skip.',
+        label: context.l10n.splashSemantics,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: _finish,
@@ -123,9 +124,7 @@ class _LineLoader extends StatelessWidget {
               decoration: BoxDecoration(
                 color: _track,
                 borderRadius: BorderRadius.circular(999),
-                boxShadow: const [
-                  BoxShadow(color: Color(0x22000000), blurRadius: 8, offset: Offset(0, 3)),
-                ],
+                boxShadow: const [BoxShadow(color: Color(0x22000000), blurRadius: 8, offset: Offset(0, 3))],
               ),
               child: Align(
                 alignment: Alignment.centerLeft,

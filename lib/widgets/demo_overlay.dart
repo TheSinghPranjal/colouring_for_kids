@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../engines/region_coloring/canvas_transform.dart';
 import '../models/coloring_template.dart';
+import '../l10n/l10n.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 import '../theme/app_text_styles.dart';
 import 'color_palette.dart';
 
@@ -112,18 +114,18 @@ class _DemoOverlayState extends State<DemoOverlay> with SingleTickerProviderStat
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: context.palette.surface,
                           borderRadius: BorderRadius.circular(24),
-                          boxShadow: const [BoxShadow(color: AppColors.shadow, blurRadius: 10)],
+                          boxShadow: [BoxShadow(color: context.palette.shadow, blurRadius: 10)],
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             const Icon(Icons.palette_rounded, color: AppColors.coral),
                             const SizedBox(width: 6),
-                            const Icon(Icons.east_rounded, color: AppColors.inkSoft),
+                            Icon(Icons.east_rounded, color: context.palette.inkSoft),
                             const SizedBox(width: 6),
-                            Text('Drag a color onto the picture', style: AppTextStyles.label),
+                            Text(context.l10n.dragColorOntoPicture, style: AppTextStyles.label),
                           ],
                         ),
                       ),

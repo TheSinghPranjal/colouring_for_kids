@@ -3,16 +3,14 @@ enum StudioMode { fill, draw, sticker }
 
 /// Freehand tools. The eraser lives here too because it is recorded in the
 /// same editable stroke list (as a "clear" stroke on the drawing layer).
+///
+/// Display names live in the localizations (`AppLocalizations.toolName`).
 enum DrawingTool {
-  pencil('Pencil'),
-  crayon('Crayon'),
-  marker('Marker'),
-  watercolor('Watercolor'),
-  eraser('Eraser');
-
-  const DrawingTool(this.label);
-
-  final String label;
+  pencil,
+  crayon,
+  marker,
+  watercolor,
+  eraser;
 
   bool get isEraser => this == DrawingTool.eraser;
 
@@ -31,13 +29,9 @@ enum DrawingTool {
 }
 
 enum BrushSize {
-  small('Small'),
-  medium('Medium'),
-  large('Large');
-
-  const BrushSize(this.label);
-
-  final String label;
+  small,
+  medium,
+  large;
 
   static BrushSize fromName(String? name) =>
       BrushSize.values.firstWhere((s) => s.name == name, orElse: () => BrushSize.medium);

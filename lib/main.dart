@@ -10,6 +10,7 @@ import 'services/app_scope.dart';
 import 'services/app_settings.dart';
 import 'services/artwork_persistence_service.dart';
 import 'services/gallery_save_service.dart';
+import 'services/music_service.dart';
 import 'services/sound_service.dart';
 
 Future<void> main() async {
@@ -23,6 +24,7 @@ Future<void> main() async {
   final settings = await AppSettings.load(File(sub(support, 'settings.json')));
   final artworks = ArtworkStore(Directory(sub(docs, 'artworks')));
   await artworks.load();
+  await SoundService.configureAudioSession();
 
   runApp(
     ColoringApp(
@@ -32,6 +34,7 @@ Future<void> main() async {
         templates: TemplateRepository(),
         gallery: GallerySaveService(exportsDirectory: Directory(sub(docs, 'exports'))),
         sound: SoundService(settings),
+        music: MusicService(settings),
       ),
     ),
   );

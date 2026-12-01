@@ -80,10 +80,11 @@ def main():
     for cat in cats:
         module = importlib.import_module(f"sketches.{cat}")
         # The first ten sketches live in sketches/<cat>.py, the next twenty
-        # in sketches/<cat>_more.py.
+        # in sketches/<cat>_more.py and the last fifty in sketches/<cat>_extra.py.
         more = importlib.import_module(f"sketches.{cat}_more")
+        extra = importlib.import_module(f"sketches.{cat}_extra")
         built = []
-        for factory in module.TEMPLATES + more.TEMPLATES:
+        for factory in module.TEMPLATES + more.TEMPLATES + extra.TEMPLATES:
             t = factory()
             assert t.category == cat, f"{t.id} has category {t.category}"
             visible, outline_lines = t.write(ROOT)
@@ -93,7 +94,7 @@ def main():
                 f"{smallest[0]}={smallest[1].area:.0f}"
             )
             built.append((t, visible, outline_lines))
-        assert len(built) == 30, f"{cat} must have exactly thirty sketches"
+        assert len(built) == 80, f"{cat} must have exactly eighty sketches"
         if preview_dir:
             os.makedirs(preview_dir, exist_ok=True)
             preview(built, os.path.join(preview_dir, f"{cat}.png"))

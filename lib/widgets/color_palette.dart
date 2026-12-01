@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../engines/region_coloring/coloring_canvas.dart';
 import '../models/palette_color.dart';
+import '../l10n/l10n.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 import '../theme/app_text_styles.dart';
 import 'kid_buttons.dart';
 
@@ -139,7 +141,7 @@ class _Swatch extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: color.name,
+      label: context.l10n.colorLabel(color),
       excludeSemantics: true,
       child: Draggable<SwatchDragData>(
         data: SwatchDragData(color.color),
@@ -177,18 +179,20 @@ class SwatchDot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final light = color.computeLuminance() > 0.6;
+    final p = context.palette;
     return AnimatedScale(
       scale: selected ? 1.14 : 1,
-      duration: const Duration(milliseconds: 140),
+      duration: const Duration(milliseconds: 240),
+      curve: Curves.easeOutBack,
       child: Container(
         width: size,
         height: size,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: selected ? Border.all(color: AppColors.ink, width: 3.5) : null,
+          border: selected ? Border.all(color: p.ink, width: 3.5) : null,
           boxShadow: [
             BoxShadow(
-              color: floating ? Colors.black38 : AppColors.shadow,
+              color: floating ? Colors.black38 : p.shadow,
               blurRadius: floating ? 16 : 6,
               offset: Offset(0, floating ? 8 : 3),
             ),
@@ -225,7 +229,7 @@ class _MoreColorsButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: 'More colors',
+      label: context.l10n.moreColors,
       excludeSemantics: true,
       child: Squishy(
         onTap: onTap,
@@ -307,15 +311,15 @@ class _ReturningSwatch extends StatelessWidget {
 Future<PaletteColor?> showMoreColors(BuildContext context, Color selected) {
   return showModalBottomSheet<PaletteColor>(
     context: context,
-    backgroundColor: AppColors.cream,
+    showDragHandle: true,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
     builder: (context) => SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('More colors', style: AppTextStyles.heading),
+            Text(context.l10n.moreColors, style: AppTextStyles.heading),
             const SizedBox(height: 16),
             Wrap(
               spacing: 14,
@@ -325,7 +329,7 @@ Future<PaletteColor?> showMoreColors(BuildContext context, Color selected) {
                 for (final c in kExtendedPalette)
                   Semantics(
                     button: true,
-                    label: c.name,
+                    label: context.l10n.colorLabel(c),
                     excludeSemantics: true,
                     child: GestureDetector(
                       onTap: () => Navigator.pop(context, c),

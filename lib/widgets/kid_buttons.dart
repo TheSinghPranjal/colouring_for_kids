@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 import '../theme/app_text_styles.dart';
 
 /// Squishes slightly when pressed. Used by every big tappable thing so the
@@ -30,10 +31,13 @@ class _SquishyState extends State<Squishy> {
       onTap: active ? widget.onTap : null,
       child: AnimatedScale(
         scale: _down ? 0.94 : 1,
-        duration: const Duration(milliseconds: 90),
+        // Quick to press in, a soft overshoot on release.
+        duration: Duration(milliseconds: _down ? 90 : 260),
+        curve: _down ? Curves.easeOutCubic : Curves.easeOutBack,
         child: AnimatedOpacity(
           opacity: active ? 1 : 0.4,
-          duration: const Duration(milliseconds: 150),
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOut,
           child: widget.child,
         ),
       ),
@@ -115,8 +119,8 @@ class RoundIconButton extends StatelessWidget {
     required this.tooltip,
     required this.onTap,
     this.size = 52,
-    this.color = AppColors.card,
-    this.iconColor = AppColors.ink,
+    this.color,
+    this.iconColor,
     this.selected = false,
     this.caption,
   });
@@ -125,25 +129,32 @@ class RoundIconButton extends StatelessWidget {
   final String tooltip;
   final VoidCallback? onTap;
   final double size;
-  final Color color;
-  final Color iconColor;
+
+  /// Defaults to the theme's surface colour.
+  final Color? color;
+
+  /// Defaults to the theme's ink colour (or the selected ink when selected).
+  final Color? iconColor;
   final bool selected;
   final String? caption;
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     final button = Squishy(
       onTap: onTap,
-      child: Container(
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeOutCubic,
         width: size,
         height: size,
         decoration: BoxDecoration(
-          color: selected ? AppColors.butter : color,
+          color: selected ? p.selected : (color ?? p.surface),
           shape: BoxShape.circle,
-          border: Border.all(color: selected ? AppColors.ink : AppColors.shadow, width: selected ? 3 : 1.5),
-          boxShadow: const [BoxShadow(color: AppColors.shadow, blurRadius: 8, offset: Offset(0, 3))],
+          border: Border.all(color: selected ? p.onSelected : p.outline, width: selected ? 3 : 1.5),
+          boxShadow: [BoxShadow(color: p.shadow, blurRadius: 8, offset: const Offset(0, 3))],
         ),
-        child: Icon(icon, color: iconColor, size: size * 0.5),
+        child: Icon(icon, color: iconColor ?? (selected ? p.onSelected : p.ink), size: size * 0.5),
       ),
     );
     return Semantics(
@@ -161,7 +172,7 @@ class RoundIconButton extends StatelessWidget {
                 children: [
                   button,
                   const SizedBox(height: 2),
-                  Text(caption!, style: AppTextStyles.caption.copyWith(fontSize: 12, color: AppColors.ink)),
+                  Text(caption!, style: AppTextStyles.caption.copyWith(fontSize: 12, color: p.ink)),
                 ],
               ),
       ),

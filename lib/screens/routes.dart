@@ -8,6 +8,7 @@ import 'artwork_preview_screen.dart';
 import 'category_gallery_screen.dart';
 import 'coloring_studio_screen.dart';
 import 'home_screen.dart';
+import 'how_to_play_screen.dart';
 import 'my_artwork_screen.dart';
 import 'parent_settings_screen.dart';
 import 'picture_hub_screen.dart';
@@ -26,6 +27,7 @@ class AppRoutes {
   static const myArtwork = 'my_artwork';
   static const preview = 'preview';
   static const parent = 'parent';
+  static const howToPlay = 'how_to_play';
 
   static Route<T> _route<T>(String name, Widget page) => MaterialPageRoute<T>(
     settings: RouteSettings(name: name),
@@ -37,9 +39,12 @@ class AppRoutes {
     context,
     PageRouteBuilder<void>(
       settings: const RouteSettings(name: home),
-      transitionDuration: const Duration(milliseconds: 500),
+      transitionDuration: const Duration(milliseconds: 600),
       pageBuilder: (_, _, _) => const HomeScreen(),
-      transitionsBuilder: (_, animation, _, child) => FadeTransition(opacity: animation, child: child),
+      transitionsBuilder: (_, animation, _, child) => FadeTransition(
+        opacity: CurvedAnimation(parent: animation, curve: Curves.easeInOut),
+        child: child,
+      ),
     ),
   );
 
@@ -79,6 +84,9 @@ class AppRoutes {
     if (!await showParentGate(context) || !context.mounted) return;
     await Navigator.push(context, _route(parent, const ParentSettingsScreen()));
   }
+
+  static Future<void> howToPlayPage(BuildContext context) =>
+      Navigator.push(context, _route(howToPlay, const HowToPlayScreen()));
 
   /// Pops back to the closest route named [name], or replaces the stack
   /// above the title screen with a fresh one if it is not in the history.

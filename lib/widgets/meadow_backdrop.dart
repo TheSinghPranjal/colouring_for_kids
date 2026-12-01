@@ -7,6 +7,9 @@ import '../theme/app_colors.dart';
 /// Bright garden scenery behind the Pick a Picture screens: blue sky,
 /// drifting clouds, a leafy branch, a tree line with a wooden fence and a
 /// flowery meadow. Clouds stay still when [animate] is false.
+///
+/// In dark mode it becomes a moonlit meadow with twinkling stars. The scene
+/// is painted in three layers so only the drifting clouds repaint per frame.
 class MeadowBackdrop extends StatefulWidget {
   const MeadowBackdrop({super.key, required this.animate, this.horizon = 0.42, this.child});
 
@@ -44,11 +47,27 @@ class _MeadowBackdropState extends State<MeadowBackdrop> with SingleTickerProvid
 
   @override
   Widget build(BuildContext context) {
+    final night = Theme.of(context).brightness == Brightness.dark;
+    _MeadowLayerView layer(_Layer l) => _MeadowLayerView(
+      painter: _MeadowPainter(_t, widget.horizon, night: night, layer: l),
+    );
     return Stack(
       fit: StackFit.expand,
       children: [
         ExcludeSemantics(
-          child: RepaintBoundary(child: CustomPaint(painter: _MeadowPainter(_t, widget.horizon))),
+          // Cross-fades between day and night with the rest of the theme.
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 450),
+            switchInCurve: Curves.easeInOut,
+            switchOutCurve: Curves.easeInOut,
+            layoutBuilder: (current, previous) =>
+                Stack(fit: StackFit.expand, children: [...previous, ?current]),
+            child: Stack(
+              key: ValueKey(night),
+              fit: StackFit.expand,
+              children: [layer(_Layer.sky), layer(_Layer.clouds), layer(_Layer.ground)],
+            ),
+          ),
         ),
         ?widget.child,
       ],
@@ -56,32 +75,77 @@ class _MeadowBackdropState extends State<MeadowBackdrop> with SingleTickerProvid
   }
 }
 
+class _MeadowLayerView extends StatelessWidget {
+  const _MeadowLayerView({required this.painter});
+
+  final CustomPainter painter;
+
+  @override
+  Widget build(BuildContext context) => RepaintBoundary(child: CustomPaint(painter: painter));
+}
+
+enum _Layer { sky, clouds, ground }
+
 class _MeadowPainter extends CustomPainter {
-  _MeadowPainter(this.t, this.horizon) : super(repaint: t);
+  _MeadowPainter(this.t, this.horizon, {required this.night, required this.layer})
+    : super(repaint: layer == _Layer.clouds ? t : null);
 
   final Animation<double> t;
   final double horizon;
+  final bool night;
+  final _Layer layer;
 
   @override
   void paint(Canvas canvas, Size size) {
+    switch (layer) {
+      case _Layer.sky:
+        _paintSky(canvas, size);
+      case _Layer.clouds:
+        _paintClouds(canvas, size);
+      case _Layer.ground:
+        // Night tints only what the ground layer drew (srcATop), leaving the
+        // sky layer underneath untouched.
+        canvas.saveLayer(Offset.zero & size, Paint());
+        _paintGround(canvas, size);
+        if (night) {
+          canvas.drawRect(
+            Offset.zero & size,
+            Paint()
+              ..color = const Color(0xFF0E1033).withValues(alpha: 0.42)
+              ..blendMode = BlendMode.srcATop,
+          );
+        }
+        canvas.restore();
+    }
+  }
+
+  void _paintSky(Canvas canvas, Size size) {
     final w = size.width, h = size.height;
     final hy = h * horizon;
     final unit = math.min(w, 600.0);
-
-    // Sky.
     canvas.drawRect(
       Offset.zero & size,
       Paint()
         ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: const [Color(0xFF2E9BEF), Color(0xFF7CC9FB), Color(0xFFD4F0FF)],
+          colors: night
+              ? const [Color(0xFF12134A), Color(0xFF283078), Color(0xFF545CA8)]
+              : const [Color(0xFF2E9BEF), Color(0xFF7CC9FB), Color(0xFFD4F0FF)],
           stops: [0, horizon * 0.6, horizon],
         ).createShader(Rect.fromLTWH(0, 0, w, hy + 1)),
     );
+    if (night) {
+      _moon(canvas, Offset(unit * 0.2, unit * 0.13), unit * 0.07);
+    } else {
+      _sun(canvas, Offset(unit * 0.2, unit * 0.13), unit * 0.075);
+    }
+  }
 
-    _sun(canvas, Offset(unit * 0.2, unit * 0.13), unit * 0.075);
-
+  void _paintClouds(Canvas canvas, Size size) {
+    final w = size.width, h = size.height;
+    final unit = math.min(w, 600.0);
+    if (night) _stars(canvas, w, h * horizon);
     // Clouds drift slowly to the right.
     for (final (y, scale, offset) in const [
       (0.07, 1.0, 0.72),
@@ -93,7 +157,12 @@ class _MeadowPainter extends CustomPainter {
       final x = ((offset + t.value) % 1) * span - unit * 0.25;
       _cloud(canvas, Offset(x, h * y), unit * 0.09 * scale);
     }
+  }
 
+  void _paintGround(Canvas canvas, Size size) {
+    final w = size.width, h = size.height;
+    final hy = h * horizon;
+    final unit = math.min(w, 600.0);
     _treeLine(canvas, w, hy, unit);
     _fence(canvas, w, hy, unit);
 
@@ -124,7 +193,12 @@ class _MeadowPainter extends CustomPainter {
     canvas.drawPath(glow, Paint()..color = Colors.white.withValues(alpha: 0.12));
 
     _path(canvas, w, h, hy, unit);
-    for (final (fx, fy, scale) in [(0.0, 0.18, 1.0), (0.06, 0.42, 0.8), (1.0, 0.22, 0.95), (0.95, 0.48, 0.75)]) {
+    for (final (fx, fy, scale) in [
+      (0.0, 0.18, 1.0),
+      (0.06, 0.42, 0.8),
+      (1.0, 0.22, 0.95),
+      (0.95, 0.48, 0.75),
+    ]) {
       _tree(canvas, Offset(w * fx, hy + (h - hy) * fy), unit * 0.09 * scale);
     }
 
@@ -152,6 +226,28 @@ class _MeadowPainter extends CustomPainter {
     _branch(canvas, unit);
     canvas.restore();
     _cornerBushes(canvas, w, h, unit);
+  }
+
+  void _moon(Canvas canvas, Offset c, double r) {
+    canvas.drawCircle(c, r * 2.2, Paint()..color = const Color(0xFFFFF6C8).withValues(alpha: 0.12));
+    canvas.drawCircle(c, r * 1.5, Paint()..color = const Color(0xFFFFF6C8).withValues(alpha: 0.18));
+    canvas.drawCircle(c, r, Paint()..color = const Color(0xFFFFF3B8));
+    final crater = Paint()..color = const Color(0xFFEADB9A);
+    canvas.drawCircle(c + Offset(-r * 0.3, -r * 0.2), r * 0.18, crater);
+    canvas.drawCircle(c + Offset(r * 0.35, r * 0.25), r * 0.13, crater);
+    canvas.drawCircle(c + Offset(-r * 0.1, r * 0.45), r * 0.09, crater);
+  }
+
+  /// Fixed star positions that gently twinkle as the cloud clock runs.
+  void _stars(Canvas canvas, double w, double hy) {
+    final rnd = math.Random(7);
+    for (var i = 0; i < 36; i++) {
+      final p = Offset(rnd.nextDouble() * w, rnd.nextDouble() * hy * 0.85);
+      final phase = rnd.nextDouble() * math.pi * 2;
+      final twinkle = 0.55 + 0.45 * math.sin(t.value * math.pi * 2 * 24 + phase);
+      final r = 0.8 + rnd.nextDouble() * 1.4;
+      canvas.drawCircle(p, r, Paint()..color = Colors.white.withValues(alpha: 0.35 + 0.6 * twinkle));
+    }
   }
 
   void _sun(Canvas canvas, Offset c, double r) {
@@ -213,8 +309,8 @@ class _MeadowPainter extends CustomPainter {
   }
 
   void _cloud(Canvas canvas, Offset c, double r) {
-    final shade = Paint()..color = const Color(0xFFDDEFFC);
-    final paint = Paint()..color = Colors.white;
+    final shade = Paint()..color = night ? const Color(0xFF5D64A6) : const Color(0xFFDDEFFC);
+    final paint = Paint()..color = night ? const Color(0xFF7A81C0) : Colors.white;
     for (final (dx, dy, rr, p) in [
       (0.0, 0.12, 1.0, shade),
       (-1.1, 0.0, 0.75, paint),
@@ -361,5 +457,6 @@ class _MeadowPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _MeadowPainter old) => old.t != t || old.horizon != horizon;
+  bool shouldRepaint(covariant _MeadowPainter old) =>
+      old.t != t || old.horizon != horizon || old.night != night || old.layer != layer;
 }

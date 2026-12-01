@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import '../engines/export/artwork_export_service.dart';
+import '../l10n/l10n.dart';
 import '../models/coloring_artwork.dart';
 import '../models/coloring_template.dart';
 import 'app_scope.dart';
@@ -50,6 +51,7 @@ class ExportFlow {
     ColoringTemplate template,
     ColoringArtwork artwork, {
     Rect? origin,
+    String? title,
   }) async {
     var path = artwork.lastExportPath;
     final exportedAt = artwork.lastExportedAt;
@@ -70,21 +72,20 @@ class ExportFlow {
         return false;
       }
     }
-    return s.share.sharePng(path, title: template.title, origin: origin);
+    return s.share.sharePng(path, title: title ?? template.title, origin: origin);
   }
 
-  static String messageFor(SaveOutcome outcome) => switch (outcome) {
-    SaveOutcome.savedToGallery => 'Saved to your photos!',
-    SaveOutcome.savedInApp => 'Saved in My Artwork!',
-    SaveOutcome.permissionDenied => 'Kept safe in My Artwork',
-    SaveOutcome.failed => "Oops! That didn't save.",
+  static String messageFor(AppLocalizations l10n, SaveOutcome outcome) => switch (outcome) {
+    SaveOutcome.savedToGallery => l10n.savedToPhotos,
+    SaveOutcome.savedInApp => l10n.savedInMyArtwork,
+    SaveOutcome.permissionDenied => l10n.keptSafeInMyArtwork,
+    SaveOutcome.failed => l10n.saveFailed,
   };
 
-  static String? detailFor(SaveOutcome outcome) => switch (outcome) {
+  static String? detailFor(AppLocalizations l10n, SaveOutcome outcome) => switch (outcome) {
     SaveOutcome.savedToGallery => null,
-    SaveOutcome.savedInApp => 'You can share it from here any time.',
-    SaveOutcome.permissionDenied =>
-      'Photo access is off, so the picture was not added to the gallery. A grown-up can allow it in Settings, or use Share.',
-    SaveOutcome.failed => 'Your picture is still here. Please try again.',
+    SaveOutcome.savedInApp => l10n.savedInAppDetail,
+    SaveOutcome.permissionDenied => l10n.permissionDeniedDetail,
+    SaveOutcome.failed => l10n.saveFailedDetail,
   };
 }

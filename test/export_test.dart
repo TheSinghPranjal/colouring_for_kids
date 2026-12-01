@@ -15,6 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers.dart';
+import 'package:colouring_for_kids/l10n/app_localizations_en.dart';
 
 const red = Color(0xFFE53935);
 const white = Color(0xFFFFFFFF);
@@ -120,7 +121,7 @@ void main() {
       final r = await svc.savePng(png, 'a.png');
       expect(r.outcome, SaveOutcome.permissionDenied);
       expect(File(r.filePath!).existsSync(), isTrue);
-      expect(ExportFlow.messageFor(r.outcome), isNot(contains('photos')));
+      expect(ExportFlow.messageFor(AppLocalizationsEn(), r.outcome), isNot(contains('photos')));
     });
 
     test('a write failure is a failure, never a success', () async {
@@ -143,7 +144,7 @@ void main() {
       );
       final r = await broken.savePng(png, 'a.png');
       expect(r.outcome, SaveOutcome.savedInApp);
-      expect(ExportFlow.messageFor(r.outcome), isNot(contains('photos')));
+      expect(ExportFlow.messageFor(AppLocalizationsEn(), r.outcome), isNot(contains('photos')));
     });
   });
 

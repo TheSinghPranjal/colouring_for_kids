@@ -49,8 +49,7 @@ class AppLogo extends StatelessWidget {
     Widget word(String w) => Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        for (final ch in w.split(''))
-          _letter(ch, colors[i % colors.length], _letterScale(progress, i++)),
+        for (final ch in w.split('')) _letter(ch, colors[i % colors.length], _letterScale(progress, i++)),
       ],
     );
     return Column(

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../data/coloring_catalog.dart';
+import '../l10n/l10n.dart';
 import '../services/app_scope.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/kid_buttons.dart';
@@ -26,6 +27,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final services = AppScope.of(context);
+    final l10n = context.l10n;
     return Scaffold(
       body: ListenableBuilder(
         listenable: Listenable.merge([services.artworks, services.settings]),
@@ -38,9 +40,7 @@ class HomeScreen extends StatelessWidget {
             fit: StackFit.expand,
             children: [
               // Full-bleed studio art (character, easel, and Color Sprout title).
-              const Positioned.fill(
-                child: StudioBackgroundImage(semanticsLabel: 'Color Sprout'),
-              ),
+              Positioned.fill(child: StudioBackgroundImage(semanticsLabel: l10n.appTitle)),
               SafeArea(
                 child: Stack(
                   children: [
@@ -54,14 +54,12 @@ class HomeScreen extends StatelessWidget {
                           onPlay: () => AppRoutes.hubPage(context),
                           onContinue: latest == null
                               ? null
-                              : () => AppRoutes.studioPage(
-                                    context,
-                                    latest.templateId,
-                                    artworkId: latest.id,
-                                  ),
+                              : () => AppRoutes.studioPage(context, latest.templateId, artworkId: latest.id),
                           continueLabel: latest == null
                               ? null
-                              : 'Keep Coloring ${ColoringCatalog.template(latest.templateId)!.title}',
+                              : l10n.keepColoringPicture(
+                                  l10n.templateTitle(ColoringCatalog.template(latest.templateId)!),
+                                ),
                           onMyArtwork: () => AppRoutes.myArtworkPage(context),
                         ),
                       ),
@@ -91,9 +89,10 @@ class _GrownUpsChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Semantics(
       button: true,
-      label: 'Grown-ups settings',
+      label: l10n.grownUpsSettings,
       excludeSemantics: true,
       child: Squishy(
         onTap: onTap,
@@ -116,7 +115,7 @@ class _GrownUpsChip extends StatelessWidget {
               const Icon(Icons.lock_rounded, size: 16, color: Colors.white),
               const SizedBox(width: 6),
               Text(
-                'Grown-ups',
+                l10n.grownUps,
                 style: AppTextStyles.caption.copyWith(
                   color: Colors.white,
                   fontSize: 14,
@@ -148,6 +147,7 @@ class _MenuButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: StudioBackground.menuMaxWidth),
       child: Column(
@@ -160,7 +160,7 @@ class _MenuButtons extends StatelessWidget {
               animate: animate,
               child: _GlossyPillButton(
                 icon: Icons.play_arrow_rounded,
-                label: 'Play',
+                label: l10n.play,
                 color: HomeScreen._playPink,
                 height: 78,
                 onTap: onPlay,
@@ -175,7 +175,7 @@ class _MenuButtons extends StatelessWidget {
               excludeSemantics: true,
               child: _GlossyPillButton(
                 icon: Icons.brush_rounded,
-                label: 'Keep Coloring',
+                label: l10n.keepColoring,
                 color: HomeScreen._keepGreen,
                 height: 58,
                 onTap: onContinue,
@@ -185,7 +185,7 @@ class _MenuButtons extends StatelessWidget {
           ],
           _GlossyPillButton(
             icon: Icons.image_rounded,
-            label: 'My Artwork',
+            label: l10n.myArtwork,
             color: HomeScreen._violet,
             height: 58,
             onTap: onMyArtwork,
@@ -227,19 +227,11 @@ class _GlossyPillButton extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [
-                Color.lerp(color, Colors.white, 0.22)!,
-                color,
-                Color.lerp(color, Colors.black, 0.08)!,
-              ],
+              colors: [Color.lerp(color, Colors.white, 0.22)!, color, Color.lerp(color, Colors.black, 0.08)!],
               stops: const [0, 0.55, 1],
             ),
             boxShadow: [
-              BoxShadow(
-                color: color.withValues(alpha: 0.4),
-                blurRadius: 16,
-                offset: const Offset(0, 8),
-              ),
+              BoxShadow(color: color.withValues(alpha: 0.4), blurRadius: 16, offset: const Offset(0, 8)),
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.12),
                 blurRadius: 4,
@@ -254,10 +246,7 @@ class _GlossyPillButton extends StatelessWidget {
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(height / 2),
-                    border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.55),
-                      width: 2.5,
-                    ),
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.55), width: 2.5),
                   ),
                 ),
               ),
@@ -273,10 +262,7 @@ class _GlossyPillButton extends StatelessWidget {
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [
-                        Colors.white.withValues(alpha: 0.55),
-                        Colors.white.withValues(alpha: 0),
-                      ],
+                      colors: [Colors.white.withValues(alpha: 0.55), Colors.white.withValues(alpha: 0)],
                     ),
                   ),
                 ),
@@ -287,17 +273,25 @@ class _GlossyPillButton extends StatelessWidget {
                   children: [
                     Icon(icon, color: Colors.white, size: height * 0.48),
                     SizedBox(width: height * 0.14),
-                    Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.button.copyWith(
-                        color: Colors.white,
-                        fontSize: height * 0.36,
-                        letterSpacing: 0.2,
-                        shadows: const [
-                          Shadow(color: Color(0x33000000), offset: Offset(0, 1), blurRadius: 2),
-                        ],
+                    // Flexible so longer translations shrink instead of overflowing.
+                    Flexible(
+                      child: Padding(
+                        padding: EdgeInsets.only(right: height * 0.2),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            label,
+                            maxLines: 1,
+                            style: AppTextStyles.button.copyWith(
+                              color: Colors.white,
+                              fontSize: height * 0.36,
+                              letterSpacing: 0.2,
+                              shadows: const [
+                                Shadow(color: Color(0x33000000), offset: Offset(0, 1), blurRadius: 2),
+                              ],
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   ],
@@ -327,9 +321,7 @@ class _SparkleAccent extends StatelessWidget {
         Positioned(
           right: -2,
           top: -6,
-          child: IgnorePointer(
-            child: _Sparkles(animate: animate),
-          ),
+          child: IgnorePointer(child: _Sparkles(animate: animate)),
         ),
       ],
     );
@@ -376,10 +368,7 @@ class _SparklesState extends State<_Sparkles> with SingleTickerProviderStateMixi
       animation: _c,
       builder: (context, _) {
         final t = widget.animate ? _c.value : 0.7;
-        return CustomPaint(
-          size: const Size(36, 36),
-          painter: _SparklePainter(t),
-        );
+        return CustomPaint(size: const Size(36, 36), painter: _SparklePainter(t));
       },
     );
   }

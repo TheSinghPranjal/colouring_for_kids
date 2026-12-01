@@ -15,6 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers.dart';
+import 'package:colouring_for_kids/l10n/app_localizations.dart';
 
 const red = Color(0xFFE53935);
 const blue = Color(0xFF1E88E5);
@@ -238,10 +239,7 @@ void main() {
         await tester.pumpAndSettle();
         final screen = tester.widget<ColoringStudioScreen>(find.byType(ColoringStudioScreen));
         expect(screen.templateId, id);
-        expect(
-          find.bySemanticsLabel('Coloring picture: $title'),
-          findsOneWidget,
-        );
+        expect(find.bySemanticsLabel('Coloring picture: $title'), findsOneWidget);
         await tester.tap(find.bySemanticsLabel('Back'));
         await tester.pumpAndSettle();
       }
@@ -312,7 +310,11 @@ void main() {
       await tester.pumpWidget(
         AppScope(
           services: services,
-          child: const MaterialApp(home: ColoringStudioScreen(templateId: 'car')),
+          child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: ColoringStudioScreen(templateId: 'car'),
+          ),
         ),
       );
       await tester.pumpAndSettle();

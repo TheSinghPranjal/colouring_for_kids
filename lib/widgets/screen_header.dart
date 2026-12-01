@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
 import '../theme/app_text_styles.dart';
 import 'kid_buttons.dart';
 
@@ -19,7 +20,7 @@ class ScreenHeader extends StatelessWidget {
         children: [
           RoundIconButton(
             icon: Icons.arrow_back_rounded,
-            tooltip: 'Back',
+            tooltip: context.l10n.back,
             onTap: onBack ?? () => Navigator.maybePop(context),
           ),
           const SizedBox(width: 14),

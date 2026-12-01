@@ -7,7 +7,9 @@ import '../engines/free_draw/stroke_renderer.dart';
 import '../models/brush_stroke.dart';
 import '../models/drawing_tool.dart';
 import '../models/sticker.dart';
+import '../l10n/l10n.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 import '../theme/app_text_styles.dart';
 import 'kid_buttons.dart';
 
@@ -32,15 +34,17 @@ class ModeSwitch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final p = context.palette;
     final items = [
-      (StudioMode.fill, Icons.format_color_fill_rounded, 'Fill'),
-      if (showDraw) (StudioMode.draw, Icons.brush_rounded, 'Draw'),
-      if (showStickers) (StudioMode.sticker, Icons.star_rounded, 'Stickers'),
+      (StudioMode.fill, Icons.format_color_fill_rounded, l10n.modeFill),
+      if (showDraw) (StudioMode.draw, Icons.brush_rounded, l10n.modeDraw),
+      if (showStickers) (StudioMode.sticker, Icons.star_rounded, l10n.modeStickers),
     ];
     if (items.length == 1) return const SizedBox.shrink();
     final bar = Container(
       padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(color: AppColors.card, borderRadius: BorderRadius.circular(30)),
+      decoration: BoxDecoration(color: p.surface, borderRadius: BorderRadius.circular(30)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -48,24 +52,36 @@ class ModeSwitch extends StatelessWidget {
             Semantics(
               button: true,
               selected: m == mode,
-              label: '$label mode',
+              label: l10n.modeSemantics(label),
               excludeSemantics: true,
               child: Squishy(
                 onTap: () => onChanged(m),
                 child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 160),
+                  duration: const Duration(milliseconds: 220),
+                  curve: Curves.easeOutCubic,
                   height: compact ? 44 : 50,
                   padding: EdgeInsets.symmetric(horizontal: compact ? 12 : 16),
                   decoration: BoxDecoration(
-                    color: m == mode ? AppColors.butter : Colors.transparent,
+                    color: m == mode ? p.selected : p.selected.withValues(alpha: 0),
                     borderRadius: BorderRadius.circular(26),
-                    border: Border.all(color: m == mode ? AppColors.ink : Colors.transparent, width: 2.5),
+                    border: Border.all(
+                      color: m == mode ? p.onSelected : p.onSelected.withValues(alpha: 0),
+                      width: 2.5,
+                    ),
                   ),
                   child: Row(
                     children: [
-                      Icon(icon, color: m == StudioMode.fill ? color : AppColors.ink, size: 26),
+                      Icon(
+                        icon,
+                        color: m == StudioMode.fill ? color : (m == mode ? p.onSelected : p.ink),
+                        size: 26,
+                      ),
                       const SizedBox(width: 6),
-                      Text(label, style: AppTextStyles.label),
+                      AnimatedDefaultTextStyle(
+                        duration: const Duration(milliseconds: 220),
+                        style: AppTextStyles.label.copyWith(color: m == mode ? p.onSelected : p.ink),
+                        child: Text(label),
+                      ),
                     ],
                   ),
                 ),
@@ -116,10 +132,11 @@ class DrawingToolbar extends StatelessWidget {
       const SizedBox(width: 10),
       BrushPreview(tool: tool, size: size, color: color),
     ];
+    final l10n = context.l10n;
     final clear = RoundIconButton(
       icon: Icons.cleaning_services_rounded,
-      tooltip: 'Clear drawing',
-      caption: 'Clear',
+      tooltip: l10n.clearDrawing,
+      caption: l10n.clear,
       size: 46,
       onTap: canClear ? onClear : null,
     );
@@ -176,10 +193,12 @@ class ToolButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
+    final label = context.l10n.toolLabel(tool);
     return Semantics(
       button: true,
       selected: selected,
-      label: tool.label,
+      label: label,
       excludeSemantics: true,
       child: Squishy(
         onTap: onTap,
@@ -187,23 +206,21 @@ class ToolButton extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             AnimatedContainer(
-              duration: const Duration(milliseconds: 150),
+              duration: const Duration(milliseconds: 240),
+              curve: Curves.easeOutBack,
               width: 56,
               height: 56,
               transform: Matrix4.translationValues(0, selected ? -4 : 0, 0),
               decoration: BoxDecoration(
-                color: selected ? AppColors.butter : AppColors.card,
+                color: selected ? p.selected : p.surface,
                 borderRadius: BorderRadius.circular(18),
-                border: Border.all(
-                  color: selected ? AppColors.ink : AppColors.shadow,
-                  width: selected ? 3 : 1.5,
-                ),
-                boxShadow: const [BoxShadow(color: AppColors.shadow, blurRadius: 6, offset: Offset(0, 3))],
+                border: Border.all(color: selected ? p.onSelected : p.outline, width: selected ? 3 : 1.5),
+                boxShadow: [BoxShadow(color: p.shadow, blurRadius: 6, offset: const Offset(0, 3))],
               ),
               child: CustomPaint(painter: ToolGlyphPainter(tool, color)),
             ),
             const SizedBox(height: 2),
-            Text(tool.label, style: AppTextStyles.caption.copyWith(fontSize: 12, color: AppColors.ink)),
+            Text(label, style: AppTextStyles.caption.copyWith(fontSize: 12, color: p.ink)),
           ],
         ),
       ),
@@ -317,33 +334,43 @@ class SizePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
+    final l10n = context.l10n;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-      decoration: BoxDecoration(color: AppColors.card, borderRadius: BorderRadius.circular(26)),
+      decoration: BoxDecoration(color: p.surface, borderRadius: BorderRadius.circular(26)),
       child: Row(
         children: [
           for (final s in BrushSize.values)
             Semantics(
               button: true,
               selected: s == size,
-              label: '${s.label} brush',
+              label: l10n.brushSemantics(l10n.brushSizeLabel(s)),
               excludeSemantics: true,
               child: Squishy(
                 onTap: () => onChanged(s),
-                child: Container(
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  curve: Curves.easeOutCubic,
                   width: 44,
                   height: 44,
                   margin: const EdgeInsets.symmetric(horizontal: 2),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: s == size ? AppColors.butter : Colors.transparent,
-                    border: Border.all(color: s == size ? AppColors.ink : Colors.transparent, width: 2.5),
+                    color: s == size ? p.selected : p.selected.withValues(alpha: 0),
+                    border: Border.all(
+                      color: s == size ? p.onSelected : p.onSelected.withValues(alpha: 0),
+                      width: 2.5,
+                    ),
                   ),
                   child: Center(
                     child: Container(
                       width: [8.0, 15.0, 24.0][s.index],
                       height: [8.0, 15.0, 24.0][s.index],
-                      decoration: const BoxDecoration(color: AppColors.ink, shape: BoxShape.circle),
+                      decoration: BoxDecoration(
+                        color: s == size ? p.onSelected : p.ink,
+                        shape: BoxShape.circle,
+                      ),
                     ),
                   ),
                 ),
@@ -366,15 +393,16 @@ class BrushPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Semantics(
-      label: '${tool.label}, ${size.label}',
+      label: '${l10n.toolLabel(tool)}, ${l10n.brushSizeLabel(size)}',
       child: Container(
         width: 96,
         height: 52,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.paper,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.shadow, width: 1.5),
+          border: Border.all(color: context.palette.outline, width: 1.5),
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(16),
@@ -436,17 +464,13 @@ class StickerTray extends StatelessWidget {
       child: Row(
         children: [
           for (final k in StickerKind.values) ...[
-            _DraggableSticker(
-              kind: k,
-              selected: k == kind,
-              onSelected: () => onKind(k),
-            ),
+            _DraggableSticker(kind: k, selected: k == kind, onSelected: () => onKind(k)),
             const SizedBox(width: 8),
           ],
           const SizedBox(width: 6),
           RoundIconButton(
             icon: Icons.cleaning_services_rounded,
-            tooltip: 'Clear drawing',
+            tooltip: context.l10n.clearDrawing,
             size: 46,
             onTap: canClear ? onClear : null,
           ),
@@ -466,24 +490,24 @@ class _DraggableSticker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
+    final l10n = context.l10n;
     final tile = AnimatedContainer(
-      duration: const Duration(milliseconds: 150),
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOutCubic,
       width: 56,
       height: 56,
       decoration: BoxDecoration(
-        color: selected ? AppColors.butter : AppColors.card,
+        color: selected ? p.selected : p.surface,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: selected ? AppColors.ink : AppColors.shadow,
-          width: selected ? 3 : 1.5,
-        ),
+        border: Border.all(color: selected ? p.onSelected : p.outline, width: selected ? 3 : 1.5),
       ),
       child: CustomPaint(painter: _StickerIconPainter(kind)),
     );
     return Semantics(
       button: true,
       selected: selected,
-      label: '${kind.label} sticker',
+      label: l10n.stickerSemantics(l10n.stickerLabel(kind)),
       excludeSemantics: true,
       child: LongPressDraggable<StickerDragData>(
         data: StickerDragData(kind),
@@ -497,9 +521,9 @@ class _DraggableSticker extends StatelessWidget {
             scale: 1.2,
             child: DecoratedBox(
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: p.surface,
                 borderRadius: BorderRadius.circular(18),
-                boxShadow: const [BoxShadow(color: AppColors.shadow, blurRadius: 12, offset: Offset(0, 4))],
+                boxShadow: [BoxShadow(color: p.shadow, blurRadius: 12, offset: const Offset(0, 4))],
               ),
               child: SizedBox(width: 56, height: 56, child: CustomPaint(painter: _StickerIconPainter(kind))),
             ),

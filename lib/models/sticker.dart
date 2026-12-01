@@ -7,16 +7,13 @@ class StickerDragData {
   final StickerKind kind;
 }
 
+/// Display names live in the localizations (`AppLocalizations.stickerName`).
 enum StickerKind {
-  star('Star'),
-  heart('Heart'),
-  flower('Flower'),
-  smiley('Smiley'),
-  rainbow('Rainbow');
-
-  const StickerKind(this.label);
-
-  final String label;
+  star,
+  heart,
+  flower,
+  smiley,
+  rainbow;
 
   static StickerKind? fromName(String? name) {
     for (final k in StickerKind.values) {

@@ -38,9 +38,13 @@ class ColoringCanvas extends StatefulWidget {
     this.onStrokeStarted,
     this.onStickerPlaced,
     this.onInteraction,
+    this.semanticLabel,
   });
 
   final ColoringController controller;
+
+  /// Screen-reader label for the whole picture; defaults to the template title.
+  final String? semanticLabel;
   final bool reducedMotion;
   final bool hintsEnabled;
   final void Function(ColoringRegion region)? onFilled;
@@ -331,34 +335,35 @@ class _ColoringCanvasState extends State<ColoringCanvas> with TickerProviderStat
           onPointerUp: _up,
           onPointerCancel: _cancel,
           child: Semantics(
-            label: 'Coloring picture: ${_c.template.title}',
+            label: widget.semanticLabel ?? _c.template.title,
             child: CustomPaint(
               key: _paintKey,
               size: size,
               isComplex: true,
-                painter: _CanvasPainter(
-                  controller: _c,
-                  renderer: _renderer,
-                  transform: _transform!,
-                  ripple: _ripple,
-                  pulse: _pulse,
-                  hover: _hover,
-                  hoverColor: _hoverColor,
-                  hoverBackground: _hoverBackground,
-                  hint: _hint,
-                  onSemanticTap: (region) {
-                    switch (_c.mode) {
-                      case StudioMode.fill:
-                        if (_c.fillRegion(region.id, _c.selectedColor)) widget.onFilled?.call(region);
-                      case StudioMode.sticker:
-                        final center = region.bounds.center;
-                        _c.addSticker(center);
-                        widget.onStickerPlaced?.call();
-                      case StudioMode.draw:
-                        break;
-                    }
-                  },
-                ),
+              painter: _CanvasPainter(
+                controller: _c,
+                renderer: _renderer,
+                transform: _transform!,
+                ripple: _ripple,
+                pulse: _pulse,
+                hover: _hover,
+                hoverColor: _hoverColor,
+                hoverBackground: _hoverBackground,
+                hint: _hint,
+                semanticLabel: widget.semanticLabel ?? _c.template.title,
+                onSemanticTap: (region) {
+                  switch (_c.mode) {
+                    case StudioMode.fill:
+                      if (_c.fillRegion(region.id, _c.selectedColor)) widget.onFilled?.call(region);
+                    case StudioMode.sticker:
+                      final center = region.bounds.center;
+                      _c.addSticker(center);
+                      widget.onStickerPlaced?.call();
+                    case StudioMode.draw:
+                      break;
+                  }
+                },
+              ),
             ),
           ),
         );
@@ -389,10 +394,12 @@ class _CanvasPainter extends CustomPainter {
     required this.hoverColor,
     required this.hoverBackground,
     required this.hint,
+    required this.semanticLabel,
     required this.onSemanticTap,
   }) : super(repaint: Listenable.merge([controller.liveRepaint, ripple, pulse]));
 
   final ColoringController controller;
+  final String semanticLabel;
   final ArtworkRenderer renderer;
   final CanvasTransform transform;
   final Animation<double> ripple;
@@ -448,20 +455,14 @@ class _CanvasPainter extends CustomPainter {
       return (size) => [
         CustomPainterSemantics(
           rect: Offset.zero & size,
-          properties: SemanticsProperties(
-            label: 'Coloring picture: ${controller.template.title}',
-            textDirection: TextDirection.ltr,
-          ),
+          properties: SemanticsProperties(label: semanticLabel, textDirection: TextDirection.ltr),
         ),
       ];
     }
     return (size) => [
       for (final r in controller.template.fillableRegions)
         CustomPainterSemantics(
-          rect: Rect.fromPoints(
-            transform.toLocal(r.bounds.topLeft),
-            transform.toLocal(r.bounds.bottomRight),
-          ),
+          rect: Rect.fromPoints(transform.toLocal(r.bounds.topLeft), transform.toLocal(r.bounds.bottomRight)),
           properties: SemanticsProperties(
             label: r.label,
             button: true,
@@ -476,7 +477,8 @@ class _CanvasPainter extends CustomPainter {
   bool shouldRebuildSemantics(_CanvasPainter old) =>
       old.transform != transform ||
       old.controller.template != controller.template ||
-      old.controller.mode != controller.mode;
+      old.controller.mode != controller.mode ||
+      old.semanticLabel != semanticLabel;
 
   @override
   bool shouldRepaint(_CanvasPainter old) =>

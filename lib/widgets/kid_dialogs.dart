@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import 'kid_buttons.dart';
@@ -11,10 +12,11 @@ Future<bool> confirmWithChild(
   BuildContext context, {
   required String question,
   required IconData icon,
-  String yes = 'Yes',
-  String no = 'No',
+  String? yes,
+  String? no,
   Color yesColor = AppColors.coral,
 }) async {
+  final l10n = context.l10n;
   final result = await showDialog<bool>(
     context: context,
     builder: (context) => Dialog(
@@ -34,14 +36,14 @@ Future<bool> confirmWithChild(
               children: [
                 BigPillButton(
                   icon: Icons.close_rounded,
-                  label: no,
+                  label: no ?? l10n.no,
                   color: AppColors.mintDeep,
                   height: 56,
                   onTap: () => Navigator.pop(context, false),
                 ),
                 BigPillButton(
                   icon: Icons.check_rounded,
-                  label: yes,
+                  label: yes ?? l10n.yes,
                   color: yesColor,
                   height: 56,
                   onTap: () => Navigator.pop(context, true),
@@ -64,14 +66,15 @@ Future<bool> showParentGate(BuildContext context) async {
   final b = 6 + rnd.nextInt(8);
   final answer = a + b;
   final options = {answer, answer + 1 + rnd.nextInt(3), answer - 1 - rnd.nextInt(3)}.toList()..shuffle(rnd);
+  final l10n = context.l10n;
   final ok = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
-      title: const Text('For grown-ups'),
+      title: Text(l10n.forGrownUps),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text('To continue, tap the answer to $a + $b.', style: AppTextStyles.body),
+          Text(l10n.parentGateQuestion(a, b), style: AppTextStyles.body),
           const SizedBox(height: 20),
           Wrap(
             spacing: 12,
@@ -89,7 +92,7 @@ Future<bool> showParentGate(BuildContext context) async {
           ),
         ],
       ),
-      actions: [TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel'))],
+      actions: [TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l10n.cancel))],
     ),
   );
   return ok ?? false;

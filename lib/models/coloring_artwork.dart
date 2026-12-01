@@ -87,7 +87,9 @@ class ColoringArtwork {
       stickers: [
         for (final s in (json['stickers'] as List?) ?? const []) ?PlacedSticker.fromJson((s as Map).cast()),
       ],
-      backgroundColor: json['backgroundColor'] is num ? Color((json['backgroundColor'] as num).toInt()) : null,
+      backgroundColor: json['backgroundColor'] is num
+          ? Color((json['backgroundColor'] as num).toInt())
+          : null,
       createdAt: DateTime.tryParse(json['createdAt'] as String? ?? ''),
       updatedAt: DateTime.tryParse(json['updatedAt'] as String? ?? ''),
       lastExportedAt: DateTime.tryParse(json['lastExportedAt'] as String? ?? ''),

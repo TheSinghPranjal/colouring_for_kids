@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../data/coloring_catalog.dart';
+import '../l10n/l10n.dart';
 import '../models/coloring_artwork.dart';
 import '../services/app_scope.dart';
 import '../theme/app_colors.dart';
@@ -106,8 +107,10 @@ class PictureHubScreen extends StatelessWidget {
                                   padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
                                   itemCount: inProgress.length - 1,
                                   separatorBuilder: (_, _) => const SizedBox(width: 12),
-                                  itemBuilder: (context, i) =>
-                                      _MiniCard(artwork: inProgress[i + 1], onTap: () => open(inProgress[i + 1])),
+                                  itemBuilder: (context, i) => _MiniCard(
+                                    artwork: inProgress[i + 1],
+                                    onTap: () => open(inProgress[i + 1]),
+                                  ),
                                 ),
                               ),
                             ),
@@ -148,9 +151,10 @@ class _ContinueButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final label = context.l10n.continueColoring;
     return Semantics(
       button: true,
-      label: 'Continue Coloring',
+      label: label,
       excludeSemantics: true,
       child: Squishy(
         onTap: onTap,
@@ -166,7 +170,11 @@ class _ContinueButton extends StatelessWidget {
               colors: [AppColors.berryLight, AppColors.berry],
             ),
             boxShadow: [
-              BoxShadow(color: AppColors.berry.withValues(alpha: 0.4), blurRadius: 14, offset: const Offset(0, 6)),
+              BoxShadow(
+                color: AppColors.berry.withValues(alpha: 0.4),
+                blurRadius: 14,
+                offset: const Offset(0, 6),
+              ),
             ],
           ),
           child: Row(
@@ -185,7 +193,7 @@ class _ContinueButton extends StatelessWidget {
               const SizedBox(width: 12),
               Flexible(
                 child: Text(
-                  'Continue Coloring',
+                  label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.title.copyWith(
@@ -213,9 +221,11 @@ class _FeaturedCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final info = ColoringCatalog.template(artwork.templateId)!;
+    final l10n = context.l10n;
+    final title = l10n.templateTitle(info);
     return Semantics(
       button: true,
-      label: 'Continue ${info.title}',
+      label: l10n.continuePicture(title),
       excludeSemantics: true,
       child: Squishy(
         onTap: onTap,
@@ -242,7 +252,10 @@ class _FeaturedCard extends StatelessWidget {
                 ),
                 child: Container(
                   padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
-                  decoration: BoxDecoration(color: const Color(0xFFFFFBF0), borderRadius: BorderRadius.circular(25)),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFFFBF0),
+                    borderRadius: BorderRadius.circular(25),
+                  ),
                   child: Column(
                     children: [
                       Expanded(
@@ -260,7 +273,7 @@ class _FeaturedCard extends StatelessWidget {
                       FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
-                          info.title,
+                          title,
                           maxLines: 1,
                           style: AppTextStyles.title.copyWith(fontSize: 22, color: AppColors.grape),
                         ),
@@ -314,9 +327,11 @@ class _MiniCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final info = ColoringCatalog.template(artwork.templateId)!;
+    final l10n = context.l10n;
+    final title = l10n.templateTitle(info);
     return Semantics(
       button: true,
-      label: 'Continue ${info.title}',
+      label: l10n.continuePicture(title),
       excludeSemantics: true,
       child: Squishy(
         onTap: onTap,
@@ -327,7 +342,11 @@ class _MiniCard extends StatelessWidget {
             color: Colors.white,
             borderRadius: BorderRadius.circular(22),
             boxShadow: [
-              BoxShadow(color: AppColors.grape.withValues(alpha: 0.16), blurRadius: 10, offset: const Offset(0, 4)),
+              BoxShadow(
+                color: AppColors.grape.withValues(alpha: 0.16),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
             ],
           ),
           child: Column(
@@ -336,7 +355,7 @@ class _MiniCard extends StatelessWidget {
                 child: ArtworkView(templateId: artwork.templateId, artwork: artwork),
               ),
               Text(
-                info.title,
+                title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.label.copyWith(fontSize: 13, color: AppColors.grape),

@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import '../models/coloring_artwork.dart';
 import '../models/coloring_category.dart';
 import '../models/coloring_template.dart';
+import '../l10n/l10n.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 import '../theme/app_text_styles.dart';
 import 'artwork_view.dart';
 import 'kid_buttons.dart';
@@ -20,20 +22,27 @@ class CategoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final count = category.templateIds.length;
+    final l10n = context.l10n;
+    final p = context.palette;
+    final count = l10n.pictureCount(category.templateIds.length);
+    final title = l10n.categoryTitle(category);
     final tint = category.color;
     return Semantics(
       button: true,
-      label: '${category.title}, $count pictures',
+      label: l10n.categoryCardSemantics(title, count),
       excludeSemantics: true,
       child: Squishy(
         onTap: onTap,
         child: Container(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: p.surface,
             borderRadius: BorderRadius.circular(30),
             boxShadow: [
-              BoxShadow(color: AppColors.grape.withValues(alpha: 0.18), blurRadius: 14, offset: const Offset(0, 7)),
+              BoxShadow(
+                color: p.isDark ? p.shadow : AppColors.grape.withValues(alpha: 0.18),
+                blurRadius: 14,
+                offset: const Offset(0, 7),
+              ),
             ],
           ),
           padding: const EdgeInsets.all(5),
@@ -60,7 +69,7 @@ class CategoryCard extends StatelessWidget {
                         FittedBox(
                           fit: BoxFit.scaleDown,
                           child: Text(
-                            category.title,
+                            title,
                             maxLines: 1,
                             textAlign: TextAlign.center,
                             style: AppTextStyles.title.copyWith(fontSize: 19, color: AppColors.grape),
@@ -70,13 +79,15 @@ class CategoryCard extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 3),
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: AppColors.paper,
                             borderRadius: BorderRadius.circular(999),
                             border: Border.all(color: AppColors.lavender, width: 1.5),
-                            boxShadow: const [BoxShadow(color: AppColors.shadow, blurRadius: 4, offset: Offset(0, 2))],
+                            boxShadow: const [
+                              BoxShadow(color: AppColors.shadow, blurRadius: 4, offset: Offset(0, 2)),
+                            ],
                           ),
                           child: Text(
-                            '$count pictures',
+                            count,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppTextStyles.label.copyWith(fontSize: 13, color: AppColors.grapeSoft),
@@ -332,8 +343,22 @@ class _CardSceneryPainter extends CustomPainter {
       final b = base + Offset(dx * flip, 0);
       final weed = Path()
         ..moveTo(b.dx - 3, b.dy)
-        ..cubicTo(b.dx - 10 * flip, b.dy - len * l * 0.4, b.dx + 10 * flip, b.dy - len * l * 0.6, b.dx, b.dy - len * l)
-        ..cubicTo(b.dx + 14 * flip, b.dy - len * l * 0.6, b.dx - 6 * flip, b.dy - len * l * 0.4, b.dx + 3, b.dy)
+        ..cubicTo(
+          b.dx - 10 * flip,
+          b.dy - len * l * 0.4,
+          b.dx + 10 * flip,
+          b.dy - len * l * 0.6,
+          b.dx,
+          b.dy - len * l,
+        )
+        ..cubicTo(
+          b.dx + 14 * flip,
+          b.dy - len * l * 0.6,
+          b.dx - 6 * flip,
+          b.dy - len * l * 0.4,
+          b.dx + 3,
+          b.dy,
+        )
         ..close();
       canvas.drawPath(weed, Paint()..color = c);
     }
@@ -356,7 +381,11 @@ class _CardSceneryPainter extends CustomPainter {
       final c = Offset(w * x, h * y);
       canvas.drawCircle(c, w * r, fill);
       canvas.drawCircle(c, w * r, ring);
-      canvas.drawCircle(c + Offset(-w * r * 0.35, -w * r * 0.35), w * r * 0.22, Paint()..color = Colors.white);
+      canvas.drawCircle(
+        c + Offset(-w * r * 0.35, -w * r * 0.35),
+        w * r * 0.22,
+        Paint()..color = Colors.white,
+      );
     }
   }
 
@@ -447,19 +476,24 @@ class _SketchCardState extends State<SketchCard> {
   @override
   Widget build(BuildContext context) {
     final started = widget.artwork != null;
+    final l10n = context.l10n;
+    final p = context.palette;
+    final title = l10n.templateTitle(widget.template);
+    // Picture cards are drawing paper, so they stay white in dark mode.
     return Semantics(
       button: true,
-      label: '${widget.template.title}${started ? ', started' : ''}',
+      label: started ? l10n.pictureStarted(title) : title,
       excludeSemantics: true,
       child: Squishy(
         onTap: _tap,
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 150),
+          duration: const Duration(milliseconds: 180),
+          curve: Curves.easeOutCubic,
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.paper,
             borderRadius: BorderRadius.circular(28),
-            border: Border.all(color: _picked ? AppColors.coral : Colors.white, width: _picked ? 6 : 4),
-            boxShadow: const [BoxShadow(color: AppColors.shadow, blurRadius: 12, offset: Offset(0, 6))],
+            border: Border.all(color: _picked ? AppColors.coral : AppColors.paper, width: _picked ? 6 : 4),
+            boxShadow: [BoxShadow(color: p.shadow, blurRadius: 12, offset: const Offset(0, 6))],
           ),
           padding: const EdgeInsets.all(10),
           child: Column(
@@ -473,13 +507,16 @@ class _SketchCardState extends State<SketchCard> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  if (widget.progress != null) ...[_ProgressDot(progress: widget.progress!), const SizedBox(width: 6)],
+                  if (widget.progress != null) ...[
+                    _ProgressDot(progress: widget.progress!),
+                    const SizedBox(width: 6),
+                  ],
                   Flexible(
                     child: Text(
-                      widget.template.title,
+                      title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.label.copyWith(fontSize: 18),
+                      style: AppTextStyles.label.copyWith(fontSize: 18, color: AppColors.ink),
                     ),
                   ),
                 ],

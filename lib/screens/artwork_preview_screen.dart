@@ -4,11 +4,13 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 
 import '../data/coloring_catalog.dart';
+import '../l10n/l10n.dart';
 import '../models/coloring_artwork.dart';
 import '../services/app_scope.dart';
 import '../services/export_flow.dart';
 import '../services/gallery_save_service.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/artwork_view.dart';
 import '../widgets/kid_buttons.dart';
@@ -66,19 +68,21 @@ class _ArtworkPreviewScreenState extends State<ArtworkPreviewScreen> {
     final origin = box == null ? null : box.localToGlobal(Offset.zero) & box.size;
     setState(() => _busy = true);
     final template = await s.templates.load(a.templateId);
-    final ok = await ExportFlow.share(s, template, a, origin: origin);
+    if (!mounted) return;
+    final l10n = context.l10n;
+    final ok = await ExportFlow.share(s, template, a, origin: origin, title: l10n.pictureName(template.id));
     if (!mounted) return;
     setState(() => _busy = false);
     if (!ok) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Sharing is not available on this device.')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.sharingNotAvailable)));
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
+    final l10n = context.l10n;
+    final p = context.palette;
     final a = _artwork;
     final info = a == null ? null : ColoringCatalog.template(a.templateId);
     if (a == null || info == null) {
@@ -86,7 +90,7 @@ class _ArtworkPreviewScreenState extends State<ArtworkPreviewScreen> {
         body: SafeArea(
           child: Column(
             children: [
-              const ScreenHeader(title: 'Picture'),
+              ScreenHeader(title: l10n.picture),
               const Spacer(),
             ],
           ),
@@ -98,13 +102,23 @@ class _ArtworkPreviewScreenState extends State<ArtworkPreviewScreen> {
     final picture = widget.png != null && celebrate
         ? Image.memory(widget.png!, fit: BoxFit.contain, gaplessPlayback: true)
         : ArtworkView(templateId: a.templateId, artwork: a);
+    final title = l10n.templateTitle(info);
     return Scaffold(
-      backgroundColor: AppColors.cream,
       body: SafeArea(
         child: Column(
           children: [
-            ScreenHeader(title: info.title),
-            if (result != null) _Banner(result: result),
+            ScreenHeader(title: title),
+            // Slides in when a save finishes on this screen.
+            AnimatedSize(
+              duration: const Duration(milliseconds: 280),
+              curve: Curves.easeOutCubic,
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 280),
+                child: result == null
+                    ? const SizedBox(width: double.infinity)
+                    : _Banner(key: ValueKey(result.outcome), result: result),
+              ),
+            ),
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.all(20),
@@ -112,14 +126,12 @@ class _ArtworkPreviewScreenState extends State<ArtworkPreviewScreen> {
                   enabled: celebrate && !s.settings.reducedMotion,
                   child: Container(
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: AppColors.paper,
                       borderRadius: BorderRadius.circular(28),
-                      boxShadow: const [
-                        BoxShadow(color: AppColors.shadow, blurRadius: 18, offset: Offset(0, 8)),
-                      ],
+                      boxShadow: [BoxShadow(color: p.shadow, blurRadius: 18, offset: const Offset(0, 8))],
                     ),
                     padding: const EdgeInsets.all(12),
-                    child: Semantics(image: true, label: 'Your ${info.title} picture', child: picture),
+                    child: Semantics(image: true, label: l10n.yourPictureSemantics(title), child: picture),
                   ),
                 ),
               ),
@@ -133,7 +145,7 @@ class _ArtworkPreviewScreenState extends State<ArtworkPreviewScreen> {
                 children: [
                   BigPillButton(
                     icon: Icons.brush_rounded,
-                    label: celebrate ? 'Keep Coloring' : 'Continue Coloring',
+                    label: celebrate ? l10n.keepColoring : l10n.continueColoring,
                     color: AppColors.skyDeep,
                     height: 56,
                     onTap: () => celebrate
@@ -143,7 +155,7 @@ class _ArtworkPreviewScreenState extends State<ArtworkPreviewScreen> {
                   if (celebrate) ...[
                     BigPillButton(
                       icon: Icons.add_photo_alternate_rounded,
-                      label: 'Color Another Picture',
+                      label: l10n.colorAnotherPicture,
                       height: 56,
                       onTap: () => AppRoutes.backTo(
                         context,
@@ -153,7 +165,7 @@ class _ArtworkPreviewScreenState extends State<ArtworkPreviewScreen> {
                     ),
                     BigPillButton(
                       icon: Icons.grid_view_rounded,
-                      label: 'Back to Gallery',
+                      label: l10n.backToGallery,
                       color: AppColors.lavenderDeep,
                       height: 56,
                       onTap: () => AppRoutes.backTo(
@@ -165,7 +177,7 @@ class _ArtworkPreviewScreenState extends State<ArtworkPreviewScreen> {
                   ] else
                     BigPillButton(
                       icon: Icons.download_rounded,
-                      label: 'Save Picture',
+                      label: l10n.savePicture,
                       color: AppColors.mintDeep,
                       height: 56,
                       onTap: _busy ? null : _savePng,
@@ -173,7 +185,7 @@ class _ArtworkPreviewScreenState extends State<ArtworkPreviewScreen> {
                   Builder(
                     builder: (buttonContext) => BigPillButton(
                       icon: Icons.ios_share_rounded,
-                      label: 'Share',
+                      label: l10n.share,
                       color: AppColors.coralDeep,
                       height: 56,
                       onTap: _busy ? null : () => _share(buttonContext),
@@ -190,34 +202,32 @@ class _ArtworkPreviewScreenState extends State<ArtworkPreviewScreen> {
 }
 
 class _Banner extends StatelessWidget {
-  const _Banner({required this.result});
+  const _Banner({super.key, required this.result});
 
   final SaveResult result;
 
   @override
   Widget build(BuildContext context) {
     final ok = result.outcome == SaveOutcome.savedToGallery || result.outcome == SaveOutcome.savedInApp;
-    final detail = ExportFlow.detailFor(result.outcome);
+    final l10n = context.l10n;
+    final p = context.palette;
+    final detail = ExportFlow.detailFor(l10n, result.outcome);
     return Semantics(
       liveRegion: true,
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 20),
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-        decoration: BoxDecoration(
-          color: ok ? AppColors.mint : AppColors.butter,
-          borderRadius: BorderRadius.circular(22),
-        ),
+        decoration: BoxDecoration(color: ok ? p.success : p.notice, borderRadius: BorderRadius.circular(22)),
         child: Row(
           children: [
-            Icon(ok ? Icons.check_circle_rounded : Icons.info_rounded, color: AppColors.ink, size: 32),
+            Icon(ok ? Icons.check_circle_rounded : Icons.info_rounded, color: p.ink, size: 32),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(ExportFlow.messageFor(result.outcome), style: AppTextStyles.heading),
-                  if (detail != null)
-                    Text(detail, style: AppTextStyles.caption.copyWith(color: AppColors.ink)),
+                  Text(ExportFlow.messageFor(l10n, result.outcome), style: AppTextStyles.heading),
+                  if (detail != null) Text(detail, style: AppTextStyles.caption.copyWith(color: p.ink)),
                 ],
               ),
             ),

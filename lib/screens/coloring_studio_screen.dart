@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../engines/region_coloring/coloring_canvas.dart';
 import '../engines/region_coloring/coloring_controller.dart';
+import '../l10n/l10n.dart';
 import '../models/coloring_artwork.dart';
 import '../models/coloring_region.dart';
 import '../models/coloring_template.dart';
@@ -11,6 +12,7 @@ import '../services/app_scope.dart';
 import '../services/export_flow.dart';
 import '../services/sound_service.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/color_palette.dart';
 import '../widgets/demo_overlay.dart';
@@ -91,7 +93,7 @@ class _ColoringStudioScreenState extends State<ColoringStudioScreen> {
     }
 
     rebuild ? setState(apply) : apply();
-    if (settings.isLittle) _s.sound.say('Pick a color, then put it on the picture!');
+    if (settings.isLittle && mounted) _s.sound.say(context.l10n.sayPickColor);
   }
 
   @override
@@ -112,7 +114,7 @@ class _ColoringStudioScreenState extends State<ColoringStudioScreen> {
     _controller!.selectColor(c.color);
     _s.sound.play(Sfx.tap);
     _s.sound.haptic();
-    _s.sound.say(c.name);
+    _s.sound.say(context.l10n.colorLabel(c));
   }
 
   void _filled(ColoringRegion region) {
@@ -130,12 +132,13 @@ class _ColoringStudioScreenState extends State<ColoringStudioScreen> {
   Future<void> _reset() async {
     final c = _controller!;
     if (c.artwork.isEmpty) return;
+    final l10n = context.l10n;
     final yes = await confirmWithChild(
       context,
-      question: 'Start this picture again?',
+      question: l10n.startAgainQuestion,
       icon: Icons.refresh_rounded,
-      yes: 'Start again',
-      no: 'Keep it',
+      yes: l10n.startAgain,
+      no: l10n.keepIt,
     );
     if (yes) c.resetPicture();
   }
@@ -148,17 +151,19 @@ class _ColoringStudioScreenState extends State<ColoringStudioScreen> {
     final outcome = await ExportFlow.save(_s, c.template, c.artwork);
     if (!mounted) return;
     setState(() => _saving = false);
+    final l10n = context.l10n;
     if (outcome.succeeded) {
       _s.sound.play(Sfx.chime);
-      _s.sound.say('Your picture is saved!');
+      _s.sound.say(l10n.savedSay);
       await AppRoutes.previewPage(context, c.artwork.id, png: outcome.png, saveResult: outcome.result);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            '${ExportFlow.messageFor(outcome.result.outcome)} ${ExportFlow.detailFor(outcome.result.outcome)}',
+            '${ExportFlow.messageFor(l10n, outcome.result.outcome)} '
+            '${ExportFlow.detailFor(l10n, outcome.result.outcome) ?? ''}',
           ),
-          action: SnackBarAction(label: 'Try again', onPressed: _save),
+          action: SnackBarAction(label: l10n.tryAgain, onPressed: _save),
         ),
       );
     }
@@ -175,14 +180,14 @@ class _ColoringStudioScreenState extends State<ColoringStudioScreen> {
   Widget build(BuildContext context) {
     final c = _controller;
     return Scaffold(
-      backgroundColor: AppColors.studioBackground,
+      backgroundColor: context.palette.surfaceMuted,
       body: SafeArea(
         child: c == null
             ? FutureBuilder(
                 future: _loading,
                 builder: (context, snap) => Center(
                   child: snap.hasError
-                      ? Text("Sorry, this picture couldn't open.", style: AppTextStyles.heading)
+                      ? Text(context.l10n.pictureCouldNotOpen, style: AppTextStyles.heading)
                       : const CircularProgressIndicator(),
                 ),
               )
@@ -195,7 +200,14 @@ class _ColoringStudioScreenState extends State<ColoringStudioScreen> {
                     return Stack(
                       children: [
                         body,
-                        if (_saving) const _SavingVeil(),
+                        // Fades in and out rather than popping. Built only while saving so
+                        // its spinner does not tick in the background.
+                        Positioned.fill(
+                          child: AnimatedSwitcher(
+                            duration: const Duration(milliseconds: 200),
+                            child: _saving ? const _SavingVeil() : const SizedBox.shrink(),
+                          ),
+                        ),
                         if (_showDemo)
                           DemoOverlay(
                             paletteKey: _paletteKey,
@@ -238,7 +250,7 @@ class _ColoringStudioScreenState extends State<ColoringStudioScreen> {
         SizedBox(
           height: _toolPanelHeight,
           child: ClipRect(
-            child: Align(alignment: Alignment.center, child: _toolRow(c)),
+            child: Align(alignment: Alignment.center, child: _animatedToolRow(c)),
           ),
         ),
         _palette(c, Axis.horizontal),
@@ -265,7 +277,7 @@ class _ColoringStudioScreenState extends State<ColoringStudioScreen> {
               SizedBox(
                 height: _toolPanelHeight,
                 child: ClipRect(
-                  child: Align(alignment: Alignment.center, child: _toolRow(c)),
+                  child: Align(alignment: Alignment.center, child: _animatedToolRow(c)),
                 ),
               ),
               Expanded(
@@ -286,27 +298,28 @@ class _ColoringStudioScreenState extends State<ColoringStudioScreen> {
     final narrow = width < 420;
     final size = narrow ? 44.0 : 52.0;
     final tiny = width < 380;
+    final l10n = context.l10n;
     return Padding(
       padding: const EdgeInsets.fromLTRB(10, 6, 10, 4),
       child: Row(
         children: [
           RoundIconButton(
             icon: Icons.arrow_back_rounded,
-            tooltip: 'Back',
+            tooltip: l10n.back,
             size: size,
             onTap: () => Navigator.maybePop(context),
           ),
           const SizedBox(width: 8),
           RoundIconButton(
             icon: Icons.undo_rounded,
-            tooltip: 'Undo',
+            tooltip: l10n.undo,
             size: size,
             onTap: c.canUndo ? c.undo : null,
           ),
           const SizedBox(width: 6),
           RoundIconButton(
             icon: Icons.redo_rounded,
-            tooltip: 'Redo',
+            tooltip: l10n.redo,
             size: size,
             onTap: c.canRedo ? c.redo : null,
           ),
@@ -319,14 +332,14 @@ class _ColoringStudioScreenState extends State<ColoringStudioScreen> {
                 children: [
                   RoundIconButton(
                     icon: Icons.refresh_rounded,
-                    tooltip: 'Start picture again',
+                    tooltip: l10n.startPictureAgain,
                     size: size,
                     onTap: c.artwork.isEmpty ? null : _reset,
                   ),
                   const SizedBox(width: 6),
                   RoundIconButton(
                     icon: settings.soundEffects ? Icons.volume_up_rounded : Icons.volume_off_rounded,
-                    tooltip: settings.soundEffects ? 'Sound on' : 'Sound off',
+                    tooltip: settings.soundEffects ? l10n.soundOn : l10n.soundOff,
                     size: size,
                     onTap: () => settings.update((s) => s.soundEffects = !s.soundEffects),
                   ),
@@ -335,7 +348,7 @@ class _ColoringStudioScreenState extends State<ColoringStudioScreen> {
                   if (tiny)
                     RoundIconButton(
                       icon: Icons.download_rounded,
-                      tooltip: 'Save',
+                      tooltip: l10n.save,
                       size: size,
                       color: AppColors.mintDeep,
                       iconColor: Colors.white,
@@ -344,7 +357,7 @@ class _ColoringStudioScreenState extends State<ColoringStudioScreen> {
                   else
                     BigPillButton(
                       icon: Icons.download_rounded,
-                      label: 'Save',
+                      label: l10n.save,
                       height: size,
                       color: AppColors.mintDeep,
                       onTap: _saving ? null : _save,
@@ -364,14 +377,15 @@ class _ColoringStudioScreenState extends State<ColoringStudioScreen> {
       child: Container(
         key: _canvasKey,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.paper,
           borderRadius: BorderRadius.circular(28),
-          boxShadow: const [BoxShadow(color: AppColors.shadow, blurRadius: 16, offset: Offset(0, 6))],
+          boxShadow: [BoxShadow(color: context.palette.shadow, blurRadius: 16, offset: const Offset(0, 6))],
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(28),
           child: ColoringCanvas(
             controller: c,
+            semanticLabel: context.l10n.coloringPictureSemantics(context.l10n.pictureName(c.template.id)),
             reducedMotion: _s.settings.reducedMotion,
             hintsEnabled: _s.settings.hints,
             onFilled: _filled,
@@ -407,6 +421,24 @@ class _ColoringStudioScreenState extends State<ColoringStudioScreen> {
   List<DrawingTool> get _tools =>
       _little ? const [DrawingTool.crayon, DrawingTool.marker, DrawingTool.eraser] : DrawingTool.values;
 
+  /// Cross-fades the tool panel with a small lift when the mode changes.
+  Widget _animatedToolRow(ColoringController c) {
+    final reduced = _s.settings.reducedMotion;
+    return AnimatedSwitcher(
+      duration: Duration(milliseconds: reduced ? 0 : 240),
+      switchInCurve: Curves.easeOutCubic,
+      switchOutCurve: Curves.easeInCubic,
+      transitionBuilder: (child, animation) => FadeTransition(
+        opacity: animation,
+        child: SlideTransition(
+          position: Tween(begin: const Offset(0, 0.08), end: Offset.zero).animate(animation),
+          child: child,
+        ),
+      ),
+      child: KeyedSubtree(key: ValueKey(c.mode), child: _toolRow(c)),
+    );
+  }
+
   Widget _toolRow(ColoringController c) {
     final canClear = c.artwork.strokes.isNotEmpty || c.artwork.stickers.isNotEmpty;
     switch (c.mode) {
@@ -440,17 +472,17 @@ class _ColoringStudioScreenState extends State<ColoringStudioScreen> {
             children: [
               SwatchDot(color: c.selectedColor, size: 40, selected: true),
               const SizedBox(width: 10),
-              const Icon(Icons.east_rounded, color: AppColors.inkSoft, size: 28),
+              Icon(Icons.east_rounded, color: context.palette.inkSoft, size: 28),
               const SizedBox(width: 6),
-              const Icon(Icons.touch_app_rounded, color: AppColors.inkSoft, size: 34),
+              Icon(Icons.touch_app_rounded, color: context.palette.inkSoft, size: 34),
               if (!_little) ...[
                 const SizedBox(width: 10),
                 Flexible(
                   child: Text(
-                    'Drag a color onto a part or the background!',
-                    maxLines: 1,
+                    context.l10n.dragColorHint,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.caption,
+                    style: AppTextStyles.caption.copyWith(color: context.palette.inkSoft),
                   ),
                 ),
               ],
@@ -476,16 +508,16 @@ class _SavingVeil extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Positioned.fill(
+    return SizedBox.expand(
       child: ColoredBox(
-        color: Colors.white.withValues(alpha: 0.6),
+        color: context.palette.veil,
         child: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               const CircularProgressIndicator(color: AppColors.mintDeep),
               const SizedBox(height: 14),
-              Text('Saving your picture…', style: AppTextStyles.heading),
+              Text(context.l10n.savingPicture, style: AppTextStyles.heading),
             ],
           ),
         ),

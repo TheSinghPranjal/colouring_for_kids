@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import 'kid_buttons.dart';
@@ -9,11 +10,13 @@ import 'kid_buttons.dart';
 /// "Pick a Picture" title bar: Back on the left, My Artwork on the right
 /// and a chunky outlined title with a little burst of sun rays.
 class PickHeader extends StatelessWidget {
-  const PickHeader({super.key, required this.onBack, required this.onArtwork, this.title = 'Pick a Picture'});
+  const PickHeader({super.key, required this.onBack, required this.onArtwork, this.title});
 
   final VoidCallback onBack;
   final VoidCallback onArtwork;
-  final String title;
+
+  /// Defaults to "Pick a Picture".
+  final String? title;
 
   static List<Shadow> outline(Color color, double w) => [
     for (var i = 0; i < 12; i++)
@@ -23,13 +26,15 @@ class PickHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final title = this.title ?? l10n.pickAPicture;
     return Padding(
       padding: const EdgeInsets.fromLTRB(14, 10, 14, 6),
       child: SizedBox(
         height: 72,
         child: Row(
           children: [
-            RoundIconButton(icon: Icons.arrow_back_rounded, tooltip: 'Back', size: 58, onTap: onBack),
+            RoundIconButton(icon: Icons.arrow_back_rounded, tooltip: l10n.back, size: 58, onTap: onBack),
             Expanded(
               child: Stack(
                 alignment: Alignment.center,
@@ -60,9 +65,11 @@ class PickHeader extends StatelessWidget {
             ),
             RoundIconButton(
               icon: Icons.photo_library_rounded,
-              tooltip: 'My Artwork',
+              tooltip: l10n.myArtwork,
               size: 58,
-              iconColor: AppColors.grape,
+              iconColor: Theme.of(context).brightness == Brightness.dark
+                  ? AppColors.lavender
+                  : AppColors.grape,
               onTap: onArtwork,
             ),
           ],

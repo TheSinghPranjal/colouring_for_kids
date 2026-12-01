@@ -2,6 +2,14 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>hi</string>
+		<string>es</string>
+		<string>fr</string>
+		<string>de</string>
+	</array>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Color Sprout saves finished pictures to your Photos when you tap Save Picture.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
