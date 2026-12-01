@@ -83,11 +83,7 @@ class ColoringController extends ChangeNotifier {
   double get brushWidth => _tool.widthFor(_brushSize);
 
   /// Fraction of fillable regions that have a colour.
-  double get progress {
-    final total = template.fillableRegions.length;
-    if (total == 0) return 0;
-    return template.fillableRegions.where((r) => _artwork.fills.containsKey(r.id)).length / total;
-  }
+  double get progress => template.progressOf(_artwork.fills);
 
   // ---------------------------------------------------------------- choices
 

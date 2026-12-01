@@ -12,6 +12,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'helpers.dart';
 
 /// The 100 sketches the product requires, by category.
+/// Clearly visible colour a fillable region must show past the line art,
+/// in 2x2-unit samples (~200 square units). Below this a child cannot see or
+/// aim for the region, so the picture could never be finished.
+const minVisibleSamples = 50;
+
 const expected = {
   'flowers_garden': [
     'flower',
@@ -385,6 +390,56 @@ void main() {
         }
       });
 
+      test('every fillable region is visible above the outline strokes', () {
+        // A region buried under the line art can never be seen or tapped, so
+        // the picture could never reach 100% (and never earn its star).
+        final t = loaded[info.id]!;
+        const cell = 8.0;
+        final strokeSamples = <(int, int), List<(Offset, double)>>{};
+        for (final s in t.outline.where((s) => s.isStroke)) {
+          for (final m in s.path.computeMetrics()) {
+            for (var d = 0.0; d <= m.length; d += 1.5) {
+              final p = m.getTangentForOffset(d)!.position;
+              strokeSamples.putIfAbsent(((p.dx / cell).floor(), (p.dy / cell).floor()), () => []).add((
+                p,
+                s.strokeWidth! / 2,
+              ));
+            }
+          }
+        }
+        // A point counts as visible colour only when it sits clearly outside
+        // every stroke; a hairline sliver along a stroke's edge does not count.
+        const margin = 1.5;
+        bool nearStroke(Offset p) {
+          final cx = (p.dx / cell).floor(), cy = (p.dy / cell).floor();
+          for (var dx = -2; dx <= 2; dx++) {
+            for (var dy = -2; dy <= 2; dy++) {
+              for (final (q, r) in strokeSamples[(cx + dx, cy + dy)] ?? const <(Offset, double)>[]) {
+                if ((p - q).distance <= r + margin) return true;
+              }
+            }
+          }
+          return false;
+        }
+
+        const step = 2.0;
+        for (final r in t.fillableRegions) {
+          final b = r.bounds;
+          var visible = 0;
+          for (var y = b.top + step / 2; y < b.bottom; y += step) {
+            for (var x = b.left + step / 2; x < b.right; x += step) {
+              final p = Offset(x, y);
+              if (r.contains(p) && !nearStroke(p)) visible++;
+            }
+          }
+          expect(
+            visible,
+            greaterThanOrEqualTo(minVisibleSamples),
+            reason: '${r.id} is hidden under the outline',
+          );
+        }
+      });
+
       test('every region is reachable at a sample point and nothing leaks', () {
         final t = loaded[info.id]!;
         final c = ColoringController(
@@ -425,5 +480,18 @@ void main() {
     expect(strawberry.regions.any((r) => r.id.contains('seed')), isFalse);
     final cat = loaded['cat']!;
     expect(cat.regions.any((r) => r.id.contains('eye') || r.id.contains('whisker')), isFalse);
+  });
+
+  test('progress counts only fillable regions, so every picture can be finished', () {
+    final pot = loaded['flower_pot']!;
+    expect(pot.region('soil')!.fillable, isFalse);
+    const red = Color(0xFFE53935);
+    final allFillable = {for (final r in pot.fillableRegions) r.id: red};
+    expect(pot.progressOf(allFillable), 1.0);
+    // An artwork saved before 'soil' was retired still has a fill for it;
+    // that stale fill must not count or push progress past 100%.
+    final withStale = {...allFillable, 'soil': red}..remove('stem');
+    expect(pot.progressOf(withStale), (pot.fillableRegions.length - 1) / pot.fillableRegions.length);
+    expect(pot.progressOf({...allFillable, 'soil': red}), 1.0);
   });
 }

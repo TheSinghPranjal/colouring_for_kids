@@ -56,4 +56,12 @@ class ColoringTemplate {
   ColoringRegion? region(String id) => _byId[id];
 
   Iterable<ColoringRegion> get fillableRegions => regions.where((r) => r.fillable);
+
+  /// Fraction (0..1) of fillable regions that have a colour in [fills].
+  /// Fills for unknown or non-fillable ids (e.g. from an older template) are ignored.
+  double progressOf(Map<String, Object> fills) {
+    final fillable = fillableRegions.toList();
+    if (fillable.isEmpty) return 0;
+    return fillable.where((r) => fills.containsKey(r.id)).length / fillable.length;
+  }
 }

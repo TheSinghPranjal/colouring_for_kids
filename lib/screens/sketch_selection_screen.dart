@@ -73,10 +73,7 @@ class _SketchSelectionScreenState extends State<SketchSelectionScreen> {
     final artwork = AppScope.of(context).artworks.latestFor(info.id);
     double? progress;
     final template = loaded?.where((t) => t.id == info.id).firstOrNull;
-    if (artwork != null && template != null) {
-      final total = template.fillableRegions.length;
-      progress = total == 0 ? 0 : artwork.fills.length / total;
-    }
+    if (artwork != null && template != null) progress = template.progressOf(artwork.fills);
     return SketchCard(
       template: info,
       artwork: artwork,
