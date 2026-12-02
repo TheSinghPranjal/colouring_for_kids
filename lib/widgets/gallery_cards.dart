@@ -171,8 +171,56 @@ class _CardSceneryPainter extends CustomPainter {
         }
       case 'sky_weather':
         _clouds(canvas, w, h, extra: true);
-      case 'toys_imagination':
+      case 'toys_imagination' || 'music_time' || 'clothes_dressup' || 'shapes_patterns':
         _stars(canvas, w, h);
+      case 'food_treats' || 'party_time' || 'monsters_robots':
+        _glow(canvas, w, ground);
+        _stars(canvas, w, h);
+      case 'dino_world':
+        _glow(canvas, w, ground);
+        for (final (x, flip) in [(w * 0.14, 1.0), (w * 0.86, -1.0)]) {
+          _leafFan(canvas, Offset(x, ground + h * 0.02), h * 0.2, flip);
+        }
+      case 'bath_bedtime':
+        _bubbles(canvas, w, h);
+      case 'beach_summer':
+        _clouds(canvas, w, h);
+        _sand(canvas, w, h, ground);
+      case 'fairy_tales' || 'winter_fun':
+        _clouds(canvas, w, h, extra: true);
+        _glow(canvas, w, ground);
+      case 'school_time' || 'camping_outdoors':
+        _clouds(canvas, w, h);
+        _grass(canvas, w, h, ground);
+        _roundTree(canvas, Offset(w * 0.13, ground + h * 0.02), w * 0.09);
+        _roundTree(canvas, Offset(w * 0.87, ground + h * 0.02), w * 0.09);
+      case 'around_home' || 'kitchen_baking' || 'helpers_jobs' || 'shop_market':
+        _clouds(canvas, w, h);
+        _glow(canvas, w, ground);
+      case 'space_adventure':
+        _stars(canvas, w, h);
+      case 'circus_fair' || 'feelings_faces' || 'arts_crafts':
+        _glow(canvas, w, ground);
+        _stars(canvas, w, h);
+      case 'rainforest':
+        _glow(canvas, w, ground);
+        for (final (x, flip) in [(w * 0.14, 1.0), (w * 0.86, -1.0)]) {
+          _leafFan(canvas, Offset(x, ground + h * 0.02), h * 0.2, flip);
+        }
+      case 'woodland_forest' || 'park_playground':
+        _clouds(canvas, w, h);
+        _grass(canvas, w, h, ground);
+        _roundTree(canvas, Offset(w * 0.13, ground + h * 0.02), w * 0.09);
+        _roundTree(canvas, Offset(w * 0.87, ground + h * 0.02), w * 0.09);
+      case 'pirate_adventure':
+        _clouds(canvas, w, h);
+        _sand(canvas, w, h, ground);
+      case 'pond_river':
+        _clouds(canvas, w, h);
+        _bubbles(canvas, w, h);
+      case 'construction_site' || 'travel_time':
+        _clouds(canvas, w, h);
+        _road(canvas, w, h, ground);
       default:
         _clouds(canvas, w, h);
         _grass(canvas, w, h, ground);

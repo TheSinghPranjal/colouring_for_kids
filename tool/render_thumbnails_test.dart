@@ -26,9 +26,10 @@ void main() {
     final sheetRecorder = ui.PictureRecorder();
     final sheet = ui.Canvas(sheetRecorder);
     const cell = 220.0;
-    sheet.drawRect(const Rect.fromLTWH(0, 0, cell * 15, cell * 20), Paint()..color = const Color(0xFFFFFFFF));
-
     final templates = ColoringCatalog.allTemplates;
+    final rows = (templates.length / 15).ceil();
+    sheet.drawRect(Rect.fromLTWH(0, 0, cell * 15, cell * rows), Paint()..color = const Color(0xFFFFFFFF));
+
     for (var i = 0; i < templates.length; i++) {
       final info = templates[i];
       final t = await repo.load(info.id);
@@ -62,7 +63,7 @@ void main() {
       renderer.dispose();
     }
     if (sheetPath != null) {
-      final img = await sheetRecorder.endRecording().toImage((cell * 15).toInt(), (cell * 20).toInt());
+      final img = await sheetRecorder.endRecording().toImage((cell * 15).toInt(), (cell * rows).toInt());
       final png = await img.toByteData(format: ui.ImageByteFormat.png);
       await File(sheetPath).writeAsBytes(png!.buffer.asUint8List());
     }
