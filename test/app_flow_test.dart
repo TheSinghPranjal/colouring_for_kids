@@ -75,7 +75,12 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
     }
-    await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
+    // Back to the top, however long the list has grown.
+    await tester.scrollUntilVisible(
+      find.bySemanticsLabel('Flowers & Garden, 30 pictures'),
+      -400,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.bySemanticsLabel('Flowers & Garden, 30 pictures').last);
     await tester.pumpAndSettle();
