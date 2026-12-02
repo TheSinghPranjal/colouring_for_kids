@@ -1,0 +1,22 @@
+{
+  "id": "rooster_crow",
+  "title": "Rooster Waking Up",
+  "categoryId": "farm_harvest",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Rooster Waking Up",
+  "level": "explorer",
+  "regionCount": 10,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

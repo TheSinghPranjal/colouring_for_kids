@@ -1,0 +1,22 @@
+{
+  "id": "conductor_cap",
+  "title": "Train Driver's Cap",
+  "categoryId": "trains_railway",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Train Driver's Cap",
+  "level": "little",
+  "regionCount": 5,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

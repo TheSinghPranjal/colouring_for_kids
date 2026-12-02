@@ -1,0 +1,22 @@
+{
+  "id": "folk_dancers",
+  "title": "Dancing in a Circle",
+  "categoryId": "dance_show",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Dancing in a Circle",
+  "level": "explorer",
+  "regionCount": 16,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "light_bulb",
+  "title": "Light Bulb",
+  "categoryId": "science_lab",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Light Bulb",
+  "level": "little",
+  "regionCount": 4,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

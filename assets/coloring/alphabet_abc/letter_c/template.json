@@ -1,0 +1,22 @@
+{
+  "id": "letter_c",
+  "title": "C is for Cat",
+  "categoryId": "alphabet_abc",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "C is for Cat",
+  "level": "explorer",
+  "regionCount": 10,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

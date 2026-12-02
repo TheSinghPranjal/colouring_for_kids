@@ -1,0 +1,22 @@
+{
+  "id": "sleeping_dragon",
+  "title": "Sleepy Dragon",
+  "categoryId": "magical_creatures",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Sleepy Dragon",
+  "level": "explorer",
+  "regionCount": 10,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "hero_training",
+  "title": "Hero Training",
+  "categoryId": "little_heroes",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Hero Training",
+  "level": "explorer",
+  "regionCount": 15,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

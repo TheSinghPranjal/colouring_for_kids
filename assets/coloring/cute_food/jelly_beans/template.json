@@ -1,0 +1,22 @@
+{
+  "id": "jelly_beans",
+  "title": "Jelly Bean Jar",
+  "categoryId": "cute_food",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Jelly Bean Jar",
+  "level": "explorer",
+  "regionCount": 9,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

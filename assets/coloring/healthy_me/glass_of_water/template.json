@@ -1,0 +1,22 @@
+{
+  "id": "glass_of_water",
+  "title": "Glass of Water",
+  "categoryId": "healthy_me",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Glass of Water",
+  "level": "little",
+  "regionCount": 6,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

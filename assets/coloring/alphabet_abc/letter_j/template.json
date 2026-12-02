@@ -1,0 +1,22 @@
+{
+  "id": "letter_j",
+  "title": "J is for Jellyfish",
+  "categoryId": "alphabet_abc",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "J is for Jellyfish",
+  "level": "little",
+  "regionCount": 5,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

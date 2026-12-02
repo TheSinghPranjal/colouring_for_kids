@@ -1,0 +1,22 @@
+{
+  "id": "fishing_boat",
+  "title": "Fishing Boat",
+  "categoryId": "boats_ships",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Fishing Boat",
+  "level": "explorer",
+  "regionCount": 9,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

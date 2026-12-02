@@ -1,0 +1,22 @@
+{
+  "id": "letter_w",
+  "title": "W is for Whale",
+  "categoryId": "alphabet_abc",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "W is for Whale",
+  "level": "little",
+  "regionCount": 5,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

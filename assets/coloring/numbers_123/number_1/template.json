@@ -1,0 +1,22 @@
+{
+  "id": "number_1",
+  "title": "One (1)",
+  "categoryId": "numbers_123",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "One (1)",
+  "level": "little",
+  "regionCount": 4,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

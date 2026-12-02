@@ -1,0 +1,22 @@
+{
+  "id": "jumping_jacks",
+  "title": "Star Jumps",
+  "categoryId": "healthy_me",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Star Jumps",
+  "level": "explorer",
+  "regionCount": 10,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

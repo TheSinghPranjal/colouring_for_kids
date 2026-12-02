@@ -1,0 +1,22 @@
+{
+  "id": "concrete_truck",
+  "title": "Concrete Mixer",
+  "categoryId": "cars_roads",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Concrete Mixer",
+  "level": "little",
+  "regionCount": 8,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "shadow_puppets",
+  "title": "Shadow Puppets",
+  "categoryId": "dance_show",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Shadow Puppets",
+  "level": "little",
+  "regionCount": 6,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

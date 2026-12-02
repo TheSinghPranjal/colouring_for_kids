@@ -1,0 +1,22 @@
+{
+  "id": "baking_soda_volcano",
+  "title": "Fizzy Volcano",
+  "categoryId": "science_lab",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Fizzy Volcano",
+  "level": "little",
+  "regionCount": 6,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

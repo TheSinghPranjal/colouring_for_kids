@@ -1,0 +1,22 @@
+{
+  "id": "letter_e",
+  "title": "E is for Elephant",
+  "categoryId": "alphabet_abc",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "E is for Elephant",
+  "level": "explorer",
+  "regionCount": 11,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

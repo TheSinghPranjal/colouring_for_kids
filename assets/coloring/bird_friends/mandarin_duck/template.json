@@ -1,0 +1,22 @@
+{
+  "id": "mandarin_duck",
+  "title": "Mandarin Duck",
+  "categoryId": "bird_friends",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Mandarin Duck",
+  "level": "little",
+  "regionCount": 8,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

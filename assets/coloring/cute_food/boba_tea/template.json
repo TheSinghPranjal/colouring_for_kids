@@ -1,0 +1,22 @@
+{
+  "id": "boba_tea",
+  "title": "Bubble Tea",
+  "categoryId": "cute_food",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Bubble Tea",
+  "level": "little",
+  "regionCount": 6,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

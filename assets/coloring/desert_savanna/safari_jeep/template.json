@@ -1,0 +1,22 @@
+{
+  "id": "safari_jeep",
+  "title": "Safari Jeep",
+  "categoryId": "desert_savanna",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Safari Jeep",
+  "level": "explorer",
+  "regionCount": 11,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

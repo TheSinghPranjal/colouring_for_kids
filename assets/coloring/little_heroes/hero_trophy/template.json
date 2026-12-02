@@ -1,0 +1,22 @@
+{
+  "id": "hero_trophy",
+  "title": "Hero Trophy",
+  "categoryId": "little_heroes",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Hero Trophy",
+  "level": "little",
+  "regionCount": 7,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "vegetable_patch",
+  "title": "Vegetable Patch",
+  "categoryId": "farm_harvest",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Vegetable Patch",
+  "level": "little",
+  "regionCount": 8,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

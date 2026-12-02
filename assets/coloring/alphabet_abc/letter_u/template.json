@@ -1,0 +1,22 @@
+{
+  "id": "letter_u",
+  "title": "U is for Unicorn",
+  "categoryId": "alphabet_abc",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "U is for Unicorn",
+  "level": "little",
+  "regionCount": 8,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

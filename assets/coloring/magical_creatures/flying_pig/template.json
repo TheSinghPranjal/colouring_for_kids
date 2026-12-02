@@ -1,0 +1,22 @@
+{
+  "id": "flying_pig",
+  "title": "Flying Pig",
+  "categoryId": "magical_creatures",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Flying Pig",
+  "level": "little",
+  "regionCount": 7,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

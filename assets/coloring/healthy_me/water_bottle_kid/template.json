@@ -1,0 +1,22 @@
+{
+  "id": "water_bottle_kid",
+  "title": "Drink Your Water",
+  "categoryId": "healthy_me",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Drink Your Water",
+  "level": "explorer",
+  "regionCount": 11,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "karaoke",
+  "title": "Singing Star",
+  "categoryId": "dance_show",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Singing Star",
+  "level": "explorer",
+  "regionCount": 16,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

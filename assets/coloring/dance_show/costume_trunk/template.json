@@ -1,0 +1,22 @@
+{
+  "id": "costume_trunk",
+  "title": "Dress-up Trunk",
+  "categoryId": "dance_show",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Dress-up Trunk",
+  "level": "little",
+  "regionCount": 8,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

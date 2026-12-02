@@ -1,0 +1,22 @@
+{
+  "id": "fortune_cookie",
+  "title": "Fortune Cookie",
+  "categoryId": "cute_food",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Fortune Cookie",
+  "level": "little",
+  "regionCount": 5,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

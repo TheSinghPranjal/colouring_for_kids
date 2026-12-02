@@ -1,0 +1,22 @@
+{
+  "id": "printer_3d",
+  "title": "3D Printer",
+  "categoryId": "tech_gadgets",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "3D Printer",
+  "level": "little",
+  "regionCount": 6,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}
