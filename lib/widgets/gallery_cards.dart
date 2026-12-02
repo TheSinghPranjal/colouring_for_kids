@@ -218,9 +218,36 @@ class _CardSceneryPainter extends CustomPainter {
       case 'pond_river':
         _clouds(canvas, w, h);
         _bubbles(canvas, w, h);
-      case 'construction_site' || 'travel_time':
+      case 'construction_site' || 'travel_time' || 'trains_railway' || 'cars_roads':
         _clouds(canvas, w, h);
         _road(canvas, w, h, ground);
+      case 'alphabet_abc' || 'numbers_123' || 'tech_gadgets' || 'dance_show' || 'cute_food':
+        _glow(canvas, w, ground);
+        _stars(canvas, w, h);
+      case 'magical_creatures' || 'little_heroes':
+        _clouds(canvas, w, h, extra: true);
+        _stars(canvas, w, h);
+      case 'science_lab':
+        _glow(canvas, w, ground);
+        _bubbles(canvas, w, h);
+      case 'boats_ships':
+        _clouds(canvas, w, h);
+        _bubbles(canvas, w, h);
+      case 'farm_harvest':
+        _clouds(canvas, w, h);
+        _glow(canvas, w, ground);
+        _fence(canvas, w, ground, h * 0.13);
+        _grass(canvas, w, h, ground);
+      case 'healthy_me':
+        _clouds(canvas, w, h);
+        _glow(canvas, w, ground);
+        _grass(canvas, w, h, ground);
+      case 'desert_savanna':
+        _glow(canvas, w, ground);
+        _sand(canvas, w, h, ground);
+      case 'bird_friends':
+        _clouds(canvas, w, h);
+        _branch(canvas, w, h, ground);
       default:
         _clouds(canvas, w, h);
         _grass(canvas, w, h, ground);

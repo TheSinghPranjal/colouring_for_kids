@@ -82,6 +82,36 @@ flutter:
   assets:
     - assets/images/
     - assets/sounds/
+    - assets/coloring/alphabet_abc/abc_book/
+    - assets/coloring/alphabet_abc/alphabet_train/
+    - assets/coloring/alphabet_abc/letter_a/
+    - assets/coloring/alphabet_abc/letter_b/
+    - assets/coloring/alphabet_abc/letter_blocks/
+    - assets/coloring/alphabet_abc/letter_c/
+    - assets/coloring/alphabet_abc/letter_d/
+    - assets/coloring/alphabet_abc/letter_e/
+    - assets/coloring/alphabet_abc/letter_f/
+    - assets/coloring/alphabet_abc/letter_g/
+    - assets/coloring/alphabet_abc/letter_h/
+    - assets/coloring/alphabet_abc/letter_i/
+    - assets/coloring/alphabet_abc/letter_j/
+    - assets/coloring/alphabet_abc/letter_k/
+    - assets/coloring/alphabet_abc/letter_l/
+    - assets/coloring/alphabet_abc/letter_m/
+    - assets/coloring/alphabet_abc/letter_magnets/
+    - assets/coloring/alphabet_abc/letter_n/
+    - assets/coloring/alphabet_abc/letter_o/
+    - assets/coloring/alphabet_abc/letter_p/
+    - assets/coloring/alphabet_abc/letter_q/
+    - assets/coloring/alphabet_abc/letter_r/
+    - assets/coloring/alphabet_abc/letter_s/
+    - assets/coloring/alphabet_abc/letter_t/
+    - assets/coloring/alphabet_abc/letter_u/
+    - assets/coloring/alphabet_abc/letter_v/
+    - assets/coloring/alphabet_abc/letter_w/
+    - assets/coloring/alphabet_abc/letter_x/
+    - assets/coloring/alphabet_abc/letter_y/
+    - assets/coloring/alphabet_abc/letter_z/
     - assets/coloring/around_home/armchair/
     - assets/coloring/around_home/bed/
     - assets/coloring/around_home/blender/
@@ -232,6 +262,36 @@ flutter:
     - assets/coloring/beach_summer/swim_ring/
     - assets/coloring/beach_summer/swimming_pool/
     - assets/coloring/beach_summer/wave/
+    - assets/coloring/bird_friends/albatross/
+    - assets/coloring/bird_friends/bee_eater/
+    - assets/coloring/bird_friends/bird_feeder/
+    - assets/coloring/bird_friends/birdwatching/
+    - assets/coloring/bird_friends/blackbird/
+    - assets/coloring/bird_friends/blue_tit/
+    - assets/coloring/bird_friends/bluebird/
+    - assets/coloring/bird_friends/budgie/
+    - assets/coloring/bird_friends/canary/
+    - assets/coloring/bird_friends/cardinal/
+    - assets/coloring/bird_friends/cockatiel/
+    - assets/coloring/bird_friends/dancing_crane/
+    - assets/coloring/bird_friends/dove/
+    - assets/coloring/bird_friends/emu/
+    - assets/coloring/bird_friends/goldfinch/
+    - assets/coloring/bird_friends/hoopoe/
+    - assets/coloring/bird_friends/kookaburra/
+    - assets/coloring/bird_friends/lovebirds/
+    - assets/coloring/bird_friends/lyrebird/
+    - assets/coloring/bird_friends/magpie/
+    - assets/coloring/bird_friends/mandarin_duck/
+    - assets/coloring/bird_friends/oriole/
+    - assets/coloring/bird_friends/pelican/
+    - assets/coloring/bird_friends/pheasant/
+    - assets/coloring/bird_friends/quail/
+    - assets/coloring/bird_friends/scarlet_ibis/
+    - assets/coloring/bird_friends/sparrow/
+    - assets/coloring/bird_friends/starling/
+    - assets/coloring/bird_friends/swallow/
+    - assets/coloring/bird_friends/wren/
     - assets/coloring/birds_insects/ant/
     - assets/coloring/birds_insects/bee/
     - assets/coloring/birds_insects/beetle/
@@ -262,6 +322,36 @@ flutter:
     - assets/coloring/birds_insects/toucan/
     - assets/coloring/birds_insects/woodpecker/
     - assets/coloring/birds_insects/worm/
+    - assets/coloring/boats_ships/barge/
+    - assets/coloring/boats_ships/bath_toy_boat/
+    - assets/coloring/boats_ships/bumper_boat/
+    - assets/coloring/boats_ships/canal_lock/
+    - assets/coloring/boats_ships/catamaran/
+    - assets/coloring/boats_ships/container_ship/
+    - assets/coloring/boats_ships/coracle/
+    - assets/coloring/boats_ships/dhow/
+    - assets/coloring/boats_ships/dinghy/
+    - assets/coloring/boats_ships/dragon_boat/
+    - assets/coloring/boats_ships/fireboat/
+    - assets/coloring/boats_ships/fishing_boat/
+    - assets/coloring/boats_ships/glass_bottom_boat/
+    - assets/coloring/boats_ships/houseboat/
+    - assets/coloring/boats_ships/hovercraft/
+    - assets/coloring/boats_ships/icebreaker/
+    - assets/coloring/boats_ships/jet_ski/
+    - assets/coloring/boats_ships/junk_boat/
+    - assets/coloring/boats_ships/lifeboat/
+    - assets/coloring/boats_ships/marina/
+    - assets/coloring/boats_ships/narrowboat/
+    - assets/coloring/boats_ships/outrigger_canoe/
+    - assets/coloring/boats_ships/paddle_steamer/
+    - assets/coloring/boats_ships/research_ship/
+    - assets/coloring/boats_ships/sailor_kid/
+    - assets/coloring/boats_ships/speedboat/
+    - assets/coloring/boats_ships/swan_pedalo/
+    - assets/coloring/boats_ships/tall_ship/
+    - assets/coloring/boats_ships/tugboat/
+    - assets/coloring/boats_ships/yacht/
     - assets/coloring/buildings_places/apartment/
     - assets/coloring/buildings_places/bakery/
     - assets/coloring/buildings_places/barn/
@@ -322,6 +412,36 @@ flutter:
     - assets/coloring/camping_outdoors/tree_stump/
     - assets/coloring/camping_outdoors/walking_stick/
     - assets/coloring/camping_outdoors/waterfall/
+    - assets/coloring/cars_roads/bike_lane/
+    - assets/coloring/cars_roads/car_dashboard/
+    - assets/coloring/cars_roads/car_transporter/
+    - assets/coloring/cars_roads/car_wash/
+    - assets/coloring/cars_roads/charging_station/
+    - assets/coloring/cars_roads/concrete_truck/
+    - assets/coloring/cars_roads/convertible/
+    - assets/coloring/cars_roads/drive_in_movie/
+    - assets/coloring/cars_roads/electric_car/
+    - assets/coloring/cars_roads/garage_workshop/
+    - assets/coloring/cars_roads/go_kart/
+    - assets/coloring/cars_roads/highway/
+    - assets/coloring/cars_roads/limousine/
+    - assets/coloring/cars_roads/minibus/
+    - assets/coloring/cars_roads/monster_truck/
+    - assets/coloring/cars_roads/mountain_road/
+    - assets/coloring/cars_roads/parking_lot/
+    - assets/coloring/cars_roads/petrol_pump/
+    - assets/coloring/cars_roads/pickup_truck/
+    - assets/coloring/cars_roads/recycling_truck/
+    - assets/coloring/cars_roads/road_trip/
+    - assets/coloring/cars_roads/roundabout/
+    - assets/coloring/cars_roads/sports_car/
+    - assets/coloring/cars_roads/steering_wheel/
+    - assets/coloring/cars_roads/stop_sign/
+    - assets/coloring/cars_roads/toll_booth/
+    - assets/coloring/cars_roads/toy_car_track/
+    - assets/coloring/cars_roads/tyre_change/
+    - assets/coloring/cars_roads/vintage_car/
+    - assets/coloring/cars_roads/zebra_crossing/
     - assets/coloring/circus_fair/acrobat/
     - assets/coloring/circus_fair/balance_ball/
     - assets/coloring/circus_fair/bass_drum/
@@ -412,6 +532,96 @@ flutter:
     - assets/coloring/construction_site/work_boots/
     - assets/coloring/construction_site/wrecking_ball/
     - assets/coloring/construction_site/wrench/
+    - assets/coloring/cute_food/bento_box/
+    - assets/coloring/cute_food/berry_tart/
+    - assets/coloring/cute_food/blueberry_bunch/
+    - assets/coloring/cute_food/boba_tea/
+    - assets/coloring/cute_food/boiled_egg/
+    - assets/coloring/cute_food/cherry_twins/
+    - assets/coloring/cute_food/coconut_friend/
+    - assets/coloring/cute_food/dragon_fruit/
+    - assets/coloring/cute_food/dumplings/
+    - assets/coloring/cute_food/fortune_cookie/
+    - assets/coloring/cute_food/fries_box/
+    - assets/coloring/cute_food/fruit_kebab/
+    - assets/coloring/cute_food/happy_avocado/
+    - assets/coloring/cute_food/happy_burrito/
+    - assets/coloring/cute_food/happy_radish/
+    - assets/coloring/cute_food/jelly_beans/
+    - assets/coloring/cute_food/kiwi_slice/
+    - assets/coloring/cute_food/macaron_stack/
+    - assets/coloring/cute_food/mango_smile/
+    - assets/coloring/cute_food/mochi_trio/
+    - assets/coloring/cute_food/pea_pod_family/
+    - assets/coloring/cute_food/pepper_pals/
+    - assets/coloring/cute_food/pineapple_pal/
+    - assets/coloring/cute_food/pudding_cup/
+    - assets/coloring/cute_food/rice_ball/
+    - assets/coloring/cute_food/spring_roll/
+    - assets/coloring/cute_food/steamed_bun/
+    - assets/coloring/cute_food/sushi_roll/
+    - assets/coloring/cute_food/tofu_cube/
+    - assets/coloring/cute_food/yogurt_pot/
+    - assets/coloring/dance_show/ballerina/
+    - assets/coloring/dance_show/breakdancer/
+    - assets/coloring/dance_show/cheerleader/
+    - assets/coloring/dance_show/conga_line/
+    - assets/coloring/dance_show/costume_trunk/
+    - assets/coloring/dance_show/curtain_call/
+    - assets/coloring/dance_show/dance_mat/
+    - assets/coloring/dance_show/dance_studio/
+    - assets/coloring/dance_show/disco_dancer/
+    - assets/coloring/dance_show/dressing_room/
+    - assets/coloring/dance_show/folk_dancers/
+    - assets/coloring/dance_show/hip_hop_dancer/
+    - assets/coloring/dance_show/ice_dancer/
+    - assets/coloring/dance_show/karaoke/
+    - assets/coloring/dance_show/lion_dance/
+    - assets/coloring/dance_show/magician/
+    - assets/coloring/dance_show/marching_drummer/
+    - assets/coloring/dance_show/marionette/
+    - assets/coloring/dance_show/microphone_star/
+    - assets/coloring/dance_show/music_speaker/
+    - assets/coloring/dance_show/ribbon_dancer/
+    - assets/coloring/dance_show/shadow_puppets/
+    - assets/coloring/dance_show/show_ticket/
+    - assets/coloring/dance_show/stage_lights/
+    - assets/coloring/dance_show/talent_show/
+    - assets/coloring/dance_show/tambourine_dancer/
+    - assets/coloring/dance_show/tap_dancer/
+    - assets/coloring/dance_show/tap_shoes/
+    - assets/coloring/dance_show/theatre_masks/
+    - assets/coloring/dance_show/theatre_seats/
+    - assets/coloring/desert_savanna/aardvark/
+    - assets/coloring/desert_savanna/acacia_tree/
+    - assets/coloring/desert_savanna/balloon_safari/
+    - assets/coloring/desert_savanna/baobab_tree/
+    - assets/coloring/desert_savanna/buffalo/
+    - assets/coloring/desert_savanna/camel_caravan/
+    - assets/coloring/desert_savanna/desert_camp/
+    - assets/coloring/desert_savanna/desert_flower/
+    - assets/coloring/desert_savanna/desert_tortoise/
+    - assets/coloring/desert_savanna/dung_beetle/
+    - assets/coloring/desert_savanna/fennec_fox/
+    - assets/coloring/desert_savanna/gazelle/
+    - assets/coloring/desert_savanna/jackrabbit/
+    - assets/coloring/desert_savanna/leopard/
+    - assets/coloring/desert_savanna/meerkat/
+    - assets/coloring/desert_savanna/mongoose/
+    - assets/coloring/desert_savanna/oasis/
+    - assets/coloring/desert_savanna/prickly_pear/
+    - assets/coloring/desert_savanna/roadrunner/
+    - assets/coloring/desert_savanna/safari_hat/
+    - assets/coloring/desert_savanna/safari_jeep/
+    - assets/coloring/desert_savanna/sand_dunes/
+    - assets/coloring/desert_savanna/savanna_sunset/
+    - assets/coloring/desert_savanna/secretary_bird/
+    - assets/coloring/desert_savanna/termite_mound/
+    - assets/coloring/desert_savanna/tumbleweed/
+    - assets/coloring/desert_savanna/warthog/
+    - assets/coloring/desert_savanna/watering_hole/
+    - assets/coloring/desert_savanna/weaver_nest/
+    - assets/coloring/desert_savanna/wildebeest/
     - assets/coloring/dino_world/ammonite/
     - assets/coloring/dino_world/ankylosaurus/
     - assets/coloring/dino_world/archaeopteryx/
@@ -472,6 +682,36 @@ flutter:
     - assets/coloring/fairy_tales/toadstool_house/
     - assets/coloring/fairy_tales/treasure_map/
     - assets/coloring/fairy_tales/wishing_star/
+    - assets/coloring/farm_harvest/apple_orchard/
+    - assets/coloring/farm_harvest/baby_calf/
+    - assets/coloring/farm_harvest/barn_owl/
+    - assets/coloring/farm_harvest/beehive_box/
+    - assets/coloring/farm_harvest/berry_picking/
+    - assets/coloring/farm_harvest/cabbage/
+    - assets/coloring/farm_harvest/combine_harvester/
+    - assets/coloring/farm_harvest/corn_field/
+    - assets/coloring/farm_harvest/corn_maze/
+    - assets/coloring/farm_harvest/cornucopia/
+    - assets/coloring/farm_harvest/egg_basket/
+    - assets/coloring/farm_harvest/enormous_turnip/
+    - assets/coloring/farm_harvest/farm_gate/
+    - assets/coloring/farm_harvest/farm_stall/
+    - assets/coloring/farm_harvest/farmer/
+    - assets/coloring/farm_harvest/farmhouse/
+    - assets/coloring/farm_harvest/grain_silo/
+    - assets/coloring/farm_harvest/green_watering_can/
+    - assets/coloring/farm_harvest/hay_ride/
+    - assets/coloring/farm_harvest/horse_stable/
+    - assets/coloring/farm_harvest/milk_churn/
+    - assets/coloring/farm_harvest/muddy_piglets/
+    - assets/coloring/farm_harvest/pumpkin_patch/
+    - assets/coloring/farm_harvest/rooster_crow/
+    - assets/coloring/farm_harvest/rooster_vane/
+    - assets/coloring/farm_harvest/seed_packets/
+    - assets/coloring/farm_harvest/sheep_shearing/
+    - assets/coloring/farm_harvest/sheepdog/
+    - assets/coloring/farm_harvest/vegetable_patch/
+    - assets/coloring/farm_harvest/wheat_sheaf/
     - assets/coloring/feelings_faces/bored_face/
     - assets/coloring/feelings_faces/brave_face/
     - assets/coloring/feelings_faces/calm_face/
@@ -592,6 +832,36 @@ flutter:
     - assets/coloring/fruits_vegetables/strawberry/
     - assets/coloring/fruits_vegetables/tomato/
     - assets/coloring/fruits_vegetables/watermelon/
+    - assets/coloring/healthy_me/bike_ride/
+    - assets/coloring/healthy_me/breakfast_table/
+    - assets/coloring/healthy_me/brushing_teeth/
+    - assets/coloring/healthy_me/calm_breathing/
+    - assets/coloring/healthy_me/clean_teeth_smile/
+    - assets/coloring/healthy_me/doctor_checkup/
+    - assets/coloring/healthy_me/drinking_milk/
+    - assets/coloring/healthy_me/fruit_bowl/
+    - assets/coloring/healthy_me/glass_of_water/
+    - assets/coloring/healthy_me/hair_brushing/
+    - assets/coloring/healthy_me/happy_heart/
+    - assets/coloring/healthy_me/healthy_plate/
+    - assets/coloring/healthy_me/jogging/
+    - assets/coloring/healthy_me/jumping_jacks/
+    - assets/coloring/healthy_me/lunch_box/
+    - assets/coloring/healthy_me/morning_stretch/
+    - assets/coloring/healthy_me/nature_walk/
+    - assets/coloring/healthy_me/salad_bowl/
+    - assets/coloring/healthy_me/skipping/
+    - assets/coloring/healthy_me/sleeping_well/
+    - assets/coloring/healthy_me/smoothie/
+    - assets/coloring/healthy_me/strong_muscles/
+    - assets/coloring/healthy_me/sun_safety/
+    - assets/coloring/healthy_me/swimming/
+    - assets/coloring/healthy_me/tidy_up/
+    - assets/coloring/healthy_me/tissue_sneeze/
+    - assets/coloring/healthy_me/tree_pose/
+    - assets/coloring/healthy_me/veggie_basket/
+    - assets/coloring/healthy_me/washing_hands/
+    - assets/coloring/healthy_me/water_bottle_kid/
     - assets/coloring/helpers_jobs/bandage/
     - assets/coloring/helpers_jobs/barber_pole/
     - assets/coloring/helpers_jobs/book_cart/
@@ -652,6 +922,66 @@ flutter:
     - assets/coloring/kitchen_baking/stand_mixer/
     - assets/coloring/kitchen_baking/sugar_bowl/
     - assets/coloring/kitchen_baking/whisk/
+    - assets/coloring/little_heroes/flying_hero/
+    - assets/coloring/little_heroes/hero_baby/
+    - assets/coloring/little_heroes/hero_badge/
+    - assets/coloring/little_heroes/hero_belt/
+    - assets/coloring/little_heroes/hero_bike/
+    - assets/coloring/little_heroes/hero_boots/
+    - assets/coloring/little_heroes/hero_boy/
+    - assets/coloring/little_heroes/hero_car/
+    - assets/coloring/little_heroes/hero_cat/
+    - assets/coloring/little_heroes/hero_comic/
+    - assets/coloring/little_heroes/hero_dog/
+    - assets/coloring/little_heroes/hero_girl/
+    - assets/coloring/little_heroes/hero_glider/
+    - assets/coloring/little_heroes/hero_grandma/
+    - assets/coloring/little_heroes/hero_hamster/
+    - assets/coloring/little_heroes/hero_hq/
+    - assets/coloring/little_heroes/hero_jet/
+    - assets/coloring/little_heroes/hero_mask/
+    - assets/coloring/little_heroes/hero_shield/
+    - assets/coloring/little_heroes/hero_signal/
+    - assets/coloring/little_heroes/hero_team/
+    - assets/coloring/little_heroes/hero_teddy/
+    - assets/coloring/little_heroes/hero_training/
+    - assets/coloring/little_heroes/hero_trophy/
+    - assets/coloring/little_heroes/hero_watch/
+    - assets/coloring/little_heroes/kitten_rescue/
+    - assets/coloring/little_heroes/power_gloves/
+    - assets/coloring/little_heroes/robot_sidekick/
+    - assets/coloring/little_heroes/speedy_hero/
+    - assets/coloring/little_heroes/strong_hero/
+    - assets/coloring/magical_creatures/baby_dragon/
+    - assets/coloring/magical_creatures/baby_kraken/
+    - assets/coloring/magical_creatures/centaur/
+    - assets/coloring/magical_creatures/cloud_sheep/
+    - assets/coloring/magical_creatures/cloud_whale/
+    - assets/coloring/magical_creatures/dragon_egg/
+    - assets/coloring/magical_creatures/dragon_rider/
+    - assets/coloring/magical_creatures/fairy_ring/
+    - assets/coloring/magical_creatures/flying_pig/
+    - assets/coloring/magical_creatures/forest_elf/
+    - assets/coloring/magical_creatures/friendly_giant/
+    - assets/coloring/magical_creatures/friendly_yeti/
+    - assets/coloring/magical_creatures/gnome_friend/
+    - assets/coloring/magical_creatures/gnome_home/
+    - assets/coloring/magical_creatures/griffin/
+    - assets/coloring/magical_creatures/jackalope/
+    - assets/coloring/magical_creatures/lake_monster/
+    - assets/coloring/magical_creatures/merpup/
+    - assets/coloring/magical_creatures/moon_cat/
+    - assets/coloring/magical_creatures/mushroom_sprite/
+    - assets/coloring/magical_creatures/phoenix/
+    - assets/coloring/magical_creatures/pixie/
+    - assets/coloring/magical_creatures/rainbow_snail/
+    - assets/coloring/magical_creatures/sea_pony/
+    - assets/coloring/magical_creatures/sleeping_dragon/
+    - assets/coloring/magical_creatures/star_bunny/
+    - assets/coloring/magical_creatures/tooth_fairy/
+    - assets/coloring/magical_creatures/unicorn_foal/
+    - assets/coloring/magical_creatures/winged_kitten/
+    - assets/coloring/magical_creatures/wizard_owl/
     - assets/coloring/monsters_robots/blob_monster/
     - assets/coloring/monsters_robots/fluffy_monster/
     - assets/coloring/monsters_robots/furry_monster/
@@ -712,6 +1042,36 @@ flutter:
     - assets/coloring/music_time/tuba/
     - assets/coloring/music_time/ukulele/
     - assets/coloring/music_time/violin/
+    - assets/coloring/numbers_123/counting_bears/
+    - assets/coloring/numbers_123/number_0/
+    - assets/coloring/numbers_123/number_1/
+    - assets/coloring/numbers_123/number_10/
+    - assets/coloring/numbers_123/number_11/
+    - assets/coloring/numbers_123/number_12/
+    - assets/coloring/numbers_123/number_13/
+    - assets/coloring/numbers_123/number_14/
+    - assets/coloring/numbers_123/number_15/
+    - assets/coloring/numbers_123/number_16/
+    - assets/coloring/numbers_123/number_17/
+    - assets/coloring/numbers_123/number_18/
+    - assets/coloring/numbers_123/number_19/
+    - assets/coloring/numbers_123/number_2/
+    - assets/coloring/numbers_123/number_20/
+    - assets/coloring/numbers_123/number_3/
+    - assets/coloring/numbers_123/number_4/
+    - assets/coloring/numbers_123/number_5/
+    - assets/coloring/numbers_123/number_6/
+    - assets/coloring/numbers_123/number_7/
+    - assets/coloring/numbers_123/number_8/
+    - assets/coloring/numbers_123/number_9/
+    - assets/coloring/numbers_123/number_balloons/
+    - assets/coloring/numbers_123/number_cake/
+    - assets/coloring/numbers_123/number_house/
+    - assets/coloring/numbers_123/number_line/
+    - assets/coloring/numbers_123/number_rocket/
+    - assets/coloring/numbers_123/number_train/
+    - assets/coloring/numbers_123/tally_marks/
+    - assets/coloring/numbers_123/ten_frame/
     - assets/coloring/park_playground/balance_beam/
     - assets/coloring/park_playground/basket_swing/
     - assets/coloring/park_playground/birdbath/
@@ -922,6 +1282,36 @@ flutter:
     - assets/coloring/school_time/scissors/
     - assets/coloring/school_time/sharpener/
     - assets/coloring/school_time/stapler/
+    - assets/coloring/science_lab/atom_model/
+    - assets/coloring/science_lab/baking_soda_volcano/
+    - assets/coloring/science_lab/balance_scales/
+    - assets/coloring/science_lab/battery/
+    - assets/coloring/science_lab/bean_jar/
+    - assets/coloring/science_lab/bottle_rocket/
+    - assets/coloring/science_lab/bubbling_flask/
+    - assets/coloring/science_lab/bug_hotel/
+    - assets/coloring/science_lab/chemistry_set/
+    - assets/coloring/science_lab/circuit/
+    - assets/coloring/science_lab/crystal_geode/
+    - assets/coloring/science_lab/funnel/
+    - assets/coloring/science_lab/gears/
+    - assets/coloring/science_lab/horseshoe_magnet/
+    - assets/coloring/science_lab/lab_coat/
+    - assets/coloring/science_lab/light_bulb/
+    - assets/coloring/science_lab/petri_dish/
+    - assets/coloring/science_lab/pipette/
+    - assets/coloring/science_lab/prism_rainbow/
+    - assets/coloring/science_lab/pulley/
+    - assets/coloring/science_lab/rock_collection/
+    - assets/coloring/science_lab/safety_goggles/
+    - assets/coloring/science_lab/slime_jar/
+    - assets/coloring/science_lab/solar_panel/
+    - assets/coloring/science_lab/sundial/
+    - assets/coloring/science_lab/test_tubes/
+    - assets/coloring/science_lab/water_cycle/
+    - assets/coloring/science_lab/weather_station/
+    - assets/coloring/science_lab/wind_turbine/
+    - assets/coloring/science_lab/young_scientist/
     - assets/coloring/shapes_patterns/bullseye/
     - assets/coloring/shapes_patterns/checkerboard/
     - assets/coloring/shapes_patterns/honeycomb/
@@ -1072,6 +1462,36 @@ flutter:
     - assets/coloring/sports_games/volleyball/
     - assets/coloring/sports_games/water_bottle/
     - assets/coloring/sports_games/whistle/
+    - assets/coloring/tech_gadgets/arcade_machine/
+    - assets/coloring/tech_gadgets/coding_bot/
+    - assets/coloring/tech_gadgets/computer_mouse/
+    - assets/coloring/tech_gadgets/desktop_computer/
+    - assets/coloring/tech_gadgets/drone/
+    - assets/coloring/tech_gadgets/e_reader/
+    - assets/coloring/tech_gadgets/earbuds/
+    - assets/coloring/tech_gadgets/game_console/
+    - assets/coloring/tech_gadgets/game_controller/
+    - assets/coloring/tech_gadgets/handheld_game/
+    - assets/coloring/tech_gadgets/joystick/
+    - assets/coloring/tech_gadgets/laptop/
+    - assets/coloring/tech_gadgets/phone_charger/
+    - assets/coloring/tech_gadgets/power_bank/
+    - assets/coloring/tech_gadgets/printer/
+    - assets/coloring/tech_gadgets/printer_3d/
+    - assets/coloring/tech_gadgets/projector/
+    - assets/coloring/tech_gadgets/robot_vacuum/
+    - assets/coloring/tech_gadgets/satellite_dish/
+    - assets/coloring/tech_gadgets/smart_speaker/
+    - assets/coloring/tech_gadgets/smart_watch/
+    - assets/coloring/tech_gadgets/smartphone/
+    - assets/coloring/tech_gadgets/stylus_pen/
+    - assets/coloring/tech_gadgets/tablet/
+    - assets/coloring/tech_gadgets/tv_remote/
+    - assets/coloring/tech_gadgets/usb_stick/
+    - assets/coloring/tech_gadgets/video_camera/
+    - assets/coloring/tech_gadgets/vr_headset/
+    - assets/coloring/tech_gadgets/webcam/
+    - assets/coloring/tech_gadgets/wifi_router/
     - assets/coloring/toys_imagination/alien/
     - assets/coloring/toys_imagination/astronaut/
     - assets/coloring/toys_imagination/ball/
@@ -1102,6 +1522,36 @@ flutter:
     - assets/coloring/toys_imagination/wizard_hat/
     - assets/coloring/toys_imagination/xylophone/
     - assets/coloring/toys_imagination/yo_yo/
+    - assets/coloring/trains_railway/bullet_train/
+    - assets/coloring/trains_railway/conductor_cap/
+    - assets/coloring/trains_railway/departure_board/
+    - assets/coloring/trains_railway/diesel_train/
+    - assets/coloring/trains_railway/dining_car/
+    - assets/coloring/trains_railway/freight_train/
+    - assets/coloring/trains_railway/funicular/
+    - assets/coloring/trains_railway/guards_van/
+    - assets/coloring/trains_railway/handcar/
+    - assets/coloring/trains_railway/level_crossing/
+    - assets/coloring/trains_railway/luggage_cart/
+    - assets/coloring/trains_railway/mail_train/
+    - assets/coloring/trains_railway/model_railway/
+    - assets/coloring/trains_railway/monorail/
+    - assets/coloring/trains_railway/railway_bridge/
+    - assets/coloring/trains_railway/railway_signal/
+    - assets/coloring/trains_railway/roundhouse/
+    - assets/coloring/trains_railway/sleeper_train/
+    - assets/coloring/trains_railway/snow_train/
+    - assets/coloring/trains_railway/station_clock/
+    - assets/coloring/trains_railway/station_platform/
+    - assets/coloring/trains_railway/steam_engine/
+    - assets/coloring/trains_railway/ticket_office/
+    - assets/coloring/trains_railway/toy_train_engine/
+    - assets/coloring/trains_railway/train_carriage/
+    - assets/coloring/trains_railway/train_driver/
+    - assets/coloring/trains_railway/train_ticket/
+    - assets/coloring/trains_railway/train_tunnel/
+    - assets/coloring/trains_railway/train_whistle/
+    - assets/coloring/trains_railway/water_tower/
     - assets/coloring/travel_time/balloon_festival/
     - assets/coloring/travel_time/caravan/
     - assets/coloring/travel_time/colosseum/

@@ -64,6 +64,21 @@ CATEGORIES = {
     "shop_market": ["shop_market"],
     "pond_river": ["pond_river"],
     "travel_time": ["travel_time"],
+    "alphabet_abc": ["alphabet_abc"],
+    "numbers_123": ["numbers_123"],
+    "science_lab": ["science_lab"],
+    "trains_railway": ["trains_railway"],
+    "magical_creatures": ["magical_creatures"],
+    "boats_ships": ["boats_ships"],
+    "tech_gadgets": ["tech_gadgets"],
+    "farm_harvest": ["farm_harvest"],
+    "little_heroes": ["little_heroes"],
+    "healthy_me": ["healthy_me"],
+    "desert_savanna": ["desert_savanna"],
+    "cute_food": ["cute_food"],
+    "dance_show": ["dance_show"],
+    "bird_friends": ["bird_friends"],
+    "cars_roads": ["cars_roads"],
 }
 SKETCHES_PER_CATEGORY = 30
 
