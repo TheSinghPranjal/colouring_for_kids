@@ -1,0 +1,22 @@
+{
+  "id": "dino_footprint",
+  "title": "Dino Footprint",
+  "categoryId": "dino_world",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Dino Footprint",
+  "level": "explorer",
+  "regionCount": 10,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

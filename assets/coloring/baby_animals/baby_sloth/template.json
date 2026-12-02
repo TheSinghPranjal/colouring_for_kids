@@ -1,0 +1,22 @@
+{
+  "id": "baby_sloth",
+  "title": "Baby Sloth",
+  "categoryId": "baby_animals",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Baby Sloth",
+  "level": "explorer",
+  "regionCount": 10,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "night_light",
+  "title": "Night Light",
+  "categoryId": "bath_bedtime",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Night Light",
+  "level": "little",
+  "regionCount": 8,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

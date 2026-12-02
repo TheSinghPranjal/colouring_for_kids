@@ -1,0 +1,22 @@
+{
+  "id": "roof_box_car",
+  "title": "Holiday Car",
+  "categoryId": "travel_time",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Holiday Car",
+  "level": "explorer",
+  "regionCount": 11,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

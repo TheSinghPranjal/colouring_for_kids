@@ -1,0 +1,22 @@
+{
+  "id": "shape_trapezoid",
+  "title": "Trapezium",
+  "categoryId": "shapes_patterns",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Trapezium",
+  "level": "little",
+  "regionCount": 5,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

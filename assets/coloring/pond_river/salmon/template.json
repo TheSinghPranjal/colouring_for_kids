@@ -1,0 +1,22 @@
+{
+  "id": "salmon",
+  "title": "Leaping Salmon",
+  "categoryId": "pond_river",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Leaping Salmon",
+  "level": "little",
+  "regionCount": 7,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

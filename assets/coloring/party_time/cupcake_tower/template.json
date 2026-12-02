@@ -1,0 +1,22 @@
+{
+  "id": "cupcake_tower",
+  "title": "Cupcake Stand",
+  "categoryId": "party_time",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Cupcake Stand",
+  "level": "explorer",
+  "regionCount": 14,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

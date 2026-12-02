@@ -1,0 +1,22 @@
+{
+  "id": "x_marks_spot",
+  "title": "X Marks the Spot",
+  "categoryId": "pirate_adventure",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "X Marks the Spot",
+  "level": "little",
+  "regionCount": 7,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

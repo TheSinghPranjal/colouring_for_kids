@@ -1,0 +1,22 @@
+{
+  "id": "wreath",
+  "title": "Winter Wreath",
+  "categoryId": "winter_fun",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Winter Wreath",
+  "level": "explorer",
+  "regionCount": 15,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "paint_pots",
+  "title": "Paint Pots",
+  "categoryId": "arts_crafts",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Paint Pots",
+  "level": "explorer",
+  "regionCount": 13,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

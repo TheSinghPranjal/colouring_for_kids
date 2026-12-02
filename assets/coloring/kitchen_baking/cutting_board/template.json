@@ -1,0 +1,22 @@
+{
+  "id": "cutting_board",
+  "title": "Chopping Board",
+  "categoryId": "kitchen_baking",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Chopping Board",
+  "level": "explorer",
+  "regionCount": 9,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

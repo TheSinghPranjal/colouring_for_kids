@@ -1,0 +1,22 @@
+{
+  "id": "hard_hat",
+  "title": "Hard Hat",
+  "categoryId": "construction_site",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Hard Hat",
+  "level": "little",
+  "regionCount": 6,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

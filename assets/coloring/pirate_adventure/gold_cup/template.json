@@ -1,0 +1,22 @@
+{
+  "id": "gold_cup",
+  "title": "Golden Cup",
+  "categoryId": "pirate_adventure",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Golden Cup",
+  "level": "explorer",
+  "regionCount": 9,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "pet_carrier",
+  "title": "Pet Carrier",
+  "categoryId": "helpers_jobs",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Pet Carrier",
+  "level": "little",
+  "regionCount": 6,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

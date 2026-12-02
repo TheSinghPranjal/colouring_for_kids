@@ -1,0 +1,22 @@
+{
+  "id": "bread_basket",
+  "title": "Bread Basket",
+  "categoryId": "shop_market",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Bread Basket",
+  "level": "little",
+  "regionCount": 5,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

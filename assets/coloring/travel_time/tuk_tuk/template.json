@@ -1,0 +1,22 @@
+{
+  "id": "tuk_tuk",
+  "title": "Auto Rickshaw",
+  "categoryId": "travel_time",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Auto Rickshaw",
+  "level": "explorer",
+  "regionCount": 11,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

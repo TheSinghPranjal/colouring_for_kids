@@ -1,0 +1,22 @@
+{
+  "id": "tissue_flower",
+  "title": "Tissue Paper Flower",
+  "categoryId": "arts_crafts",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Tissue Paper Flower",
+  "level": "little",
+  "regionCount": 6,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

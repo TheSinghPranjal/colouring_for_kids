@@ -1,0 +1,22 @@
+{
+  "id": "camp_chair",
+  "title": "Camping Chair",
+  "categoryId": "camping_outdoors",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Camping Chair",
+  "level": "explorer",
+  "regionCount": 9,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

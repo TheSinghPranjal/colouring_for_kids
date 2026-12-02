@@ -1,0 +1,22 @@
+{
+  "id": "wave_pattern",
+  "title": "Wavy Lines",
+  "categoryId": "shapes_patterns",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Wavy Lines",
+  "level": "little",
+  "regionCount": 6,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

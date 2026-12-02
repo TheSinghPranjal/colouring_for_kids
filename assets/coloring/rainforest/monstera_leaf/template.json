@@ -1,0 +1,22 @@
+{
+  "id": "monstera_leaf",
+  "title": "Giant Leaf",
+  "categoryId": "rainforest",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Giant Leaf",
+  "level": "little",
+  "regionCount": 4,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

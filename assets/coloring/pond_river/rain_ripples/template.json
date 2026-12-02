@@ -1,0 +1,22 @@
+{
+  "id": "rain_ripples",
+  "title": "Rain on the Pond",
+  "categoryId": "pond_river",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Rain on the Pond",
+  "level": "little",
+  "regionCount": 7,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

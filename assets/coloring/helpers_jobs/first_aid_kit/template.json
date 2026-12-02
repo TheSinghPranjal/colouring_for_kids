@@ -1,0 +1,22 @@
+{
+  "id": "first_aid_kit",
+  "title": "First Aid Kit",
+  "categoryId": "helpers_jobs",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "First Aid Kit",
+  "level": "little",
+  "regionCount": 8,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

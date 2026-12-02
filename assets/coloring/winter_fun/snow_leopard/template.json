@@ -1,0 +1,22 @@
+{
+  "id": "snow_leopard",
+  "title": "Snow Leopard",
+  "categoryId": "winter_fun",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Snow Leopard",
+  "level": "explorer",
+  "regionCount": 14,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

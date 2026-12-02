@@ -1,0 +1,22 @@
+{
+  "id": "chef_hat",
+  "title": "Chef's Hat",
+  "categoryId": "helpers_jobs",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Chef's Hat",
+  "level": "little",
+  "regionCount": 6,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

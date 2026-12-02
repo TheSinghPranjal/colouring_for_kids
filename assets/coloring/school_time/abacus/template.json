@@ -1,0 +1,22 @@
+{
+  "id": "abacus",
+  "title": "Abacus",
+  "categoryId": "school_time",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Abacus",
+  "level": "explorer",
+  "regionCount": 16,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

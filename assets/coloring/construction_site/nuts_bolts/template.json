@@ -1,0 +1,22 @@
+{
+  "id": "nuts_bolts",
+  "title": "Nuts and Bolts",
+  "categoryId": "construction_site",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Nuts and Bolts",
+  "level": "explorer",
+  "regionCount": 9,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

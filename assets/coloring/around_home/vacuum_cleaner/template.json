@@ -1,0 +1,22 @@
+{
+  "id": "vacuum_cleaner",
+  "title": "Vacuum Cleaner",
+  "categoryId": "around_home",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Vacuum Cleaner",
+  "level": "little",
+  "regionCount": 8,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

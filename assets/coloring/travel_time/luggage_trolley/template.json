@@ -1,0 +1,22 @@
+{
+  "id": "luggage_trolley",
+  "title": "Luggage Trolley",
+  "categoryId": "travel_time",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Luggage Trolley",
+  "level": "explorer",
+  "regionCount": 9,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

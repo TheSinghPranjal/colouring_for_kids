@@ -1,0 +1,22 @@
+{
+  "id": "kitchen_scale",
+  "title": "Kitchen Scales",
+  "categoryId": "kitchen_baking",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Kitchen Scales",
+  "level": "little",
+  "regionCount": 6,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

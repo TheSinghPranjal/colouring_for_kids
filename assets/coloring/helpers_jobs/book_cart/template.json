@@ -1,0 +1,22 @@
+{
+  "id": "book_cart",
+  "title": "Book Trolley",
+  "categoryId": "helpers_jobs",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Book Trolley",
+  "level": "explorer",
+  "regionCount": 12,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

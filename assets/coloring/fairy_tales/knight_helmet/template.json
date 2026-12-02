@@ -1,0 +1,22 @@
+{
+  "id": "knight_helmet",
+  "title": "Knight Helmet",
+  "categoryId": "fairy_tales",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Knight Helmet",
+  "level": "little",
+  "regionCount": 5,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

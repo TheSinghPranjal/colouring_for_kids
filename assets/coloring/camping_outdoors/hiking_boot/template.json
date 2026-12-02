@@ -1,0 +1,22 @@
+{
+  "id": "hiking_boot",
+  "title": "Hiking Boot",
+  "categoryId": "camping_outdoors",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Hiking Boot",
+  "level": "little",
+  "regionCount": 6,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

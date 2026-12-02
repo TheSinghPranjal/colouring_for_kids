@@ -1,0 +1,22 @@
+{
+  "id": "mandala_flower",
+  "title": "Flower Pattern",
+  "categoryId": "shapes_patterns",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Flower Pattern",
+  "level": "explorer",
+  "regionCount": 14,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

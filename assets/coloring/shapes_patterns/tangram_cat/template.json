@@ -1,0 +1,22 @@
+{
+  "id": "tangram_cat",
+  "title": "Shape Cat",
+  "categoryId": "shapes_patterns",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Shape Cat",
+  "level": "little",
+  "regionCount": 8,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

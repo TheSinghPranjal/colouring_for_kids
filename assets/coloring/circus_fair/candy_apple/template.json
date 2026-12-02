@@ -1,0 +1,22 @@
+{
+  "id": "candy_apple",
+  "title": "Toffee Apple",
+  "categoryId": "circus_fair",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Toffee Apple",
+  "level": "little",
+  "regionCount": 6,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

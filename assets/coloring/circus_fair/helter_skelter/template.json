@@ -1,0 +1,22 @@
+{
+  "id": "helter_skelter",
+  "title": "Helter Skelter",
+  "categoryId": "circus_fair",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Helter Skelter",
+  "level": "explorer",
+  "regionCount": 9,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "thread_spool",
+  "title": "Cotton Reel",
+  "categoryId": "arts_crafts",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Cotton Reel",
+  "level": "little",
+  "regionCount": 5,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

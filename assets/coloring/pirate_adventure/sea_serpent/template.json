@@ -1,0 +1,22 @@
+{
+  "id": "sea_serpent",
+  "title": "Friendly Sea Serpent",
+  "categoryId": "pirate_adventure",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Friendly Sea Serpent",
+  "level": "explorer",
+  "regionCount": 9,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

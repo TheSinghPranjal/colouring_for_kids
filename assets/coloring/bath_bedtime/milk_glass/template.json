@@ -1,0 +1,22 @@
+{
+  "id": "milk_glass",
+  "title": "Milk and Cookies",
+  "categoryId": "bath_bedtime",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Milk and Cookies",
+  "level": "little",
+  "regionCount": 5,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

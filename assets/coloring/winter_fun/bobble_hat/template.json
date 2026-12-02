@@ -1,0 +1,22 @@
+{
+  "id": "bobble_hat",
+  "title": "Bobble Hat",
+  "categoryId": "winter_fun",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Bobble Hat",
+  "level": "little",
+  "regionCount": 6,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

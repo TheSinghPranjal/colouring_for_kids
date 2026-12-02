@@ -1,0 +1,22 @@
+{
+  "id": "pumpkin_carriage",
+  "title": "Pumpkin Coach",
+  "categoryId": "fairy_tales",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Pumpkin Coach",
+  "level": "explorer",
+  "regionCount": 13,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

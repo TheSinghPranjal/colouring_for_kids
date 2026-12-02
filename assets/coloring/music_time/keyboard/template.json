@@ -1,0 +1,22 @@
+{
+  "id": "keyboard",
+  "title": "Keyboard",
+  "categoryId": "music_time",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Keyboard",
+  "level": "explorer",
+  "regionCount": 16,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "baseball_bat",
+  "title": "Baseball Bat",
+  "categoryId": "sports_games",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Baseball Bat",
+  "level": "little",
+  "regionCount": 5,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

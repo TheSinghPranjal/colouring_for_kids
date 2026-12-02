@@ -1,0 +1,22 @@
+{
+  "id": "trail_sign",
+  "title": "Trail Sign",
+  "categoryId": "camping_outdoors",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Trail Sign",
+  "level": "little",
+  "regionCount": 7,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "winter_cabin",
+  "title": "Snowy Cabin",
+  "categoryId": "winter_fun",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Snowy Cabin",
+  "level": "explorer",
+  "regionCount": 9,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "hairbrush",
+  "title": "Hairbrush",
+  "categoryId": "bath_bedtime",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Hairbrush",
+  "level": "little",
+  "regionCount": 4,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

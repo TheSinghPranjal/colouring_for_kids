@@ -1,0 +1,22 @@
+{
+  "id": "leafcutter_ants",
+  "title": "Leafcutter Ants",
+  "categoryId": "rainforest",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Leafcutter Ants",
+  "level": "explorer",
+  "regionCount": 9,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}

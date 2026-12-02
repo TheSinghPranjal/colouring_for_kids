@@ -1,0 +1,22 @@
+{
+  "id": "rolling_pin",
+  "title": "Rolling Pin",
+  "categoryId": "kitchen_baking",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "outline": "outline.svg",
+  "regions": "regions.json",
+  "thumbnail": "thumbnail.png",
+  "audioLabel": "Rolling Pin",
+  "level": "little",
+  "regionCount": 6,
+  "features": [
+    "fill",
+    "draw",
+    "stickers"
+  ]
+}
